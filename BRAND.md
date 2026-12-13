@@ -12,9 +12,7 @@ LampByte is both. Ideas, built from the smallest pieces of code. We do not belie
 
 ## The logo
 
-The mark is a light bulb, the oldest symbol there is for an idea switching on. Round glass, a proper screw base, nothing extra. It reads instantly, at any size, the way a good idea should.
-
-At the center of the bulb sits a single dark square. That is the byte. It is the core of everything we make, the smallest piece doing the real work, right where the light comes from.
+The mark is the letter L built as a lamp post. The vertical stroke stands like a post, and at its top corner sits a single glowing square, one byte of light, casting its beam down. It is the whole name in one shape: the L for Lamp, the square for Byte, the light for the idea switching on.
 
 The amber is warm light. Optimism, energy, the glow of something switching on. The ink black around it is the serious part: built properly, built to last, no decoration for its own sake.
 
