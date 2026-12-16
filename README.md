@@ -13,8 +13,8 @@ Live site: https://diwashui.github.io/lampbyte/
 ## Pricing
 
 - Free public tools: $0
-- Custom AI tool build: from $250, fixed quote
-- Care and support: from $49/month
+- Custom AI tool build: from $99, fixed quote
+- Care and support: from $19/month
 
 Details on the pricing page of the site.
 
