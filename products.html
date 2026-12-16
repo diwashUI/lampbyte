@@ -7,59 +7,71 @@
   <meta name="description" content="LampByte products: JobLens, AI resume and job matching, live now. CrackClock, password strength checker, coming soon. Small AI tools that solve one problem each.">
   <link rel="icon" type="image/png" href="logo-512.png">
   <link rel="canonical" href="https://lampbyte.pages.dev/products.html">
+  <meta property="og:title" content="Products. LampByte">
+  <meta property="og:description" content="LampByte products: JobLens, AI resume and job matching, live now. CrackClock, password strength checker, coming soon. Small AI tools that solve one problem each.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://lampbyte.pages.dev/assets/hero-visual.webp">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header>
+  <div id="progress"></div>
+  <div id="page-overlay" aria-hidden="true"><img src="logo-512.png" alt=""></div>
+  <header class="site-header">
     <div class="wrap nav">
       <a class="brand" href="index.html"><img src="logo-512.png" alt="LampByte logo"><span>Lamp<span class="byte">Byte</span></span></a>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="products.html" class="active">Products</a></li>
+        <li><a href="services.html">Services</a></li>
         <li><a href="pricing.html">Pricing</a></li>
         <li><a href="about.html">About</a></li>
+        <li><a href="faq.html">FAQ</a></li>
         <li><a href="contact.html" class="nav-cta">Contact</a></li>
       </ul>
     </div>
   </header>
-
   <main>
     <div class="page-hero">
       <div class="wrap">
-        <span class="eyebrow">Products</span>
-        <h1>Small tools. One problem each.</h1>
-        <p>Every LampByte tool starts with a single, specific problem. Here is what we have shipped and what is coming next, described exactly as it is.</p>
+        <span class="eyebrow reveal in">Products</span>
+        <h1>Small tools, <span class="grad-text">real problems.</span></h1>
+        <p class="lead">Every LampByte product starts with one specific problem that big software ignores. Each tool does one job, explains itself in plain words, and earns its place by being useful.</p>
       </div>
     </div>
 
     <section>
       <div class="wrap">
-        <div class="grid-2">
-          <article class="card reveal">
+        <div class="showcase">
+          <div class="show-media reveal"><img src="assets/joblens-visual.webp" alt="JobLens matching a CV to a job posting"></div>
+          <div class="show-body reveal d1">
             <span class="tag">Live now, free</span>
             <h3>JobLens</h3>
-            <p>See how well a job actually fits you before you apply. Paste a job posting and your CV, and JobLens shows how well they match and where the gaps are, so you apply where you have a real chance and fix what is missing first.</p>
-            <ul>
-              <li>Match score between your CV and a job posting</li>
-              <li>Missing skills and keywords, shown plainly</li>
-              <li>Runs in your browser, your CV stays on your device</li>
-              <li>Free to use, no account needed</li>
+            <p>Applying blind is exhausting. JobLens shows how well a job actually fits you before you spend an hour on an application. Paste the job posting and your CV, and see the match clearly.</p>
+            <ul class="check-list">
+              <li><span><strong>Match score.</strong> One clear number for how well the role fits your CV.</span></li>
+              <li><span><strong>Skill breakdown.</strong> Which required skills you already show, and which are missing.</span></li>
+              <li><span><strong>Gap guidance.</strong> What to learn, add or highlight before you apply.</span></li>
+              <li><span><strong>Private by design.</strong> Matching runs in your browser, so your CV stays with you.</span></li>
             </ul>
-            <a class="card-link" href="https://joblens-kohl.vercel.app" target="_blank" rel="noopener">Try JobLens free &#8594;</a>
-          </article>
-          <article class="card reveal">
-            <span class="tag">Coming soon</span>
+            <a class="btn btn-amber" href="https://joblens-kohl.vercel.app" target="_blank" rel="noopener">Try JobLens free <span class="arrow">&#8594;</span></a>
+          </div>
+        </div>
+
+        <div class="showcase flip">
+          <div class="show-media reveal"><img src="assets/crackclock-visual.webp" alt="CrackClock measuring how long a password would survive"></div>
+          <div class="show-body reveal d1">
+            <span class="tag soon">Coming soon</span>
             <h3>CrackClock</h3>
-            <p>Know how long your password would survive. CrackClock checks how strong a password really is and estimates how long it would take to crack, so weak passwords get replaced before they become a problem.</p>
-            <ul>
-              <li>Plain strength rating anyone can understand</li>
-              <li>Estimated time to crack, shown clearly</li>
-              <li>Built to teach, not to scare</li>
-              <li>Free when it launches</li>
+            <p>Most people have no idea whether their password is strong. CrackClock turns that guess into a clock: how long would this password actually survive an attack?</p>
+            <ul class="check-list">
+              <li><span><strong>Time to crack.</strong> A plain estimate, from seconds to centuries.</span></li>
+              <li><span><strong>Why it is weak.</strong> The patterns attackers try first, explained simply.</span></li>
+              <li><span><strong>How to fix it.</strong> Small changes that make a password dramatically stronger.</span></li>
+              <li><span><strong>Trust first.</strong> Designed so your password never needs to leave your device.</span></li>
             </ul>
-            <a class="card-link" href="contact.html">Ask about CrackClock &#8594;</a>
-          </article>
+            <a class="btn btn-ghost" href="contact.html">Get notified at launch <span class="arrow">&#8594;</span></a>
+          </div>
         </div>
       </div>
     </section>
@@ -67,58 +79,63 @@
     <section class="alt">
       <div class="wrap">
         <div class="section-head reveal">
-          <span class="eyebrow">In the works</span>
-          <h2>More tools on the way</h2>
-          <p>We build one tool at a time and ship it before starting the next. New tools are announced on our LinkedIn and Instagram as they go live.</p>
+          <span class="eyebrow">How a tool earns its place</span>
+          <h2>Our product rules</h2>
+          <p>Simple rules, applied to everything we ship, including client work.</p>
         </div>
         <div class="grid-3">
-          <article class="card reveal">
-            <div class="icon">&#128161;</div>
-            <h3>One problem at a time</h3>
-            <p>Each new tool begins with a real problem someone actually has, not a feature list looking for a reason to exist.</p>
-          </article>
-          <article class="card reveal">
-            <div class="icon">&#128274;</div>
-            <h3>Trust by design</h3>
-            <p>Our tools do exactly what they say and nothing more. Where a tool can run on your device, it does.</p>
-          </article>
-          <article class="card reveal">
-            <div class="icon">&#128640;</div>
-            <h3>Shipped, then improved</h3>
-            <p>We release early, listen to the people using the tool, and improve it in public, release by release.</p>
-          </article>
+          <article class="card reveal"><div class="icon">&#127919;</div><h3>One problem</h3><p>If the problem cannot be said in one sentence, the tool is not ready. Focus is what makes small tools feel effortless.</p></article>
+          <article class="card reveal d1"><div class="icon">&#128065;</div><h3>Understandable in a minute</h3><p>A stranger should pick the tool up, use it, and get value without a manual, a webinar or a sales call.</p></article>
+          <article class="card reveal d2"><div class="icon">&#129309;</div><h3>Honest about limits</h3><p>We say what a tool does and what it does not do. Trust is earned by shipping things that work as described.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Next</span>
+          <h2>More tools are <span class="grad-text">on the way</span></h2>
+          <p>We build in public and ship small and often. Follow along on LinkedIn and Instagram to see each new tool switch on.</p>
+        </div>
+        <div class="reveal" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+          <a class="btn btn-amber" href="https://www.linkedin.com/company/lampbyte/" target="_blank" rel="noopener">Follow on LinkedIn</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/lampbytehq/" target="_blank" rel="noopener">Follow on Instagram</a>
         </div>
       </div>
     </section>
 
     <div class="cta-band">
-      <div class="wrap reveal">
-        <h2>Want a tool like these for your business?</h2>
-        <p>We build custom AI tools around one specific problem, for a fixed price agreed before we start.</p>
-        <a class="btn btn-amber" href="pricing.html">See pricing</a>
+      <div class="wrap">
+        <div class="cta-inner reveal">
+          <h2>Have one problem <span class="grad-text">worth solving?</span></h2>
+          <p>Tell us what it is, in plain words. If a small tool can fix it, we will say so and quote it fixed. If it cannot, we will tell you that too.</p>
+          <a class="btn btn-amber" href="contact.html">Start the conversation <span class="arrow">&#8594;</span></a>
+        </div>
       </div>
     </div>
   </main>
-
   <footer>
     <div class="wrap">
       <div class="footer-grid">
         <div>
           <a class="brand" href="index.html"><img src="logo-512.png" alt="LampByte logo"><span>Lamp<span class="byte">Byte</span></span></a>
-          <p>Small AI tools that solve one problem each. Built in public from Kathmandu, for the whole world.</p>
+          <p>Small AI tools that solve one problem each. Remote-first, building in public, working with clients worldwide.</p>
         </div>
         <div>
           <h4>Company</h4>
           <ul>
             <li><a href="about.html">About</a></li>
-            <li><a href="products.html">Products</a></li>
+            <li><a href="services.html">Services</a></li>
             <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="faq.html">FAQ</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>
         <div>
           <h4>Products</h4>
           <ul>
+            <li><a href="products.html">All products</a></li>
             <li><a href="https://joblens-kohl.vercel.app" target="_blank" rel="noopener">JobLens</a></li>
             <li><a href="products.html">CrackClock</a></li>
           </ul>
@@ -134,7 +151,7 @@
       </div>
       <div class="footer-bottom">
         <span>&copy; 2026 LampByte. All rights reserved.</span>
-        <span>Kathmandu, Nepal</span>
+        <span>Remote-first. Worldwide.</span>
       </div>
     </div>
   </footer>

@@ -1,6 +1,6 @@
 # LampByte
 
-LampByte builds small AI tools that solve one problem each. Built in public from Kathmandu.
+LampByte builds small AI tools that solve one problem each. Remote-first, building in public, working worldwide.
 
 Live site: https://lampbyte.pages.dev/ (backup: https://diwashui.github.io/lampbyte/)
 
@@ -26,7 +26,7 @@ Details on the pricing page of the site.
 
 ## This repo
 
-Static multi-page site, no build step: `index.html`, `products.html`,
-`pricing.html`, `about.html`, `contact.html`, shared `styles.css` and
+Static multi-page site, no build step: `index.html`, `products.html`, `services.html`,
+`pricing.html`, `about.html`, `faq.html`, `contact.html`, shared `styles.css` and
 `main.js`, plus the LampByte logo files. Served with GitHub Pages from the
 `main` branch. Brand story in `BRAND.md`.
