@@ -6,14 +6,27 @@ Live site: https://diwashui.github.io/lampbyte/
 
 ## Products
 
-- **JobLens**: an AI job-match tool. https://joblens-kohl.vercel.app
-- **CrackClock**: a password strength checker.
-- New tools in the works.
+- **JobLens**: AI resume and job matching, live and free. https://joblens-kohl.vercel.app
+- **CrackClock**: password strength checker, coming soon.
+- More small tools on the way, one problem at a time.
+
+## Pricing
+
+- Free public tools: $0
+- Custom AI tool build: from $250, fixed quote
+- Care and support: from $49/month
+
+Details on the pricing page of the site.
 
 ## Contact
 
-diwashshrestha160@gmail.com
+- Email: diwashshrestha160@gmail.com
+- LinkedIn: https://www.linkedin.com/company/lampbyte/
+- Instagram: https://www.instagram.com/lampbytehq/
 
 ## This repo
 
-Static site, no build step. `index.html`, `styles.css`, and the LampByte logo (`logo.svg`, `logo-512.png`, `logo-1024.png`), served with GitHub Pages from the `main` branch.
+Static multi-page site, no build step: `index.html`, `products.html`,
+`pricing.html`, `about.html`, `contact.html`, shared `styles.css` and
+`main.js`, plus the LampByte logo files. Served with GitHub Pages from the
+`main` branch. Brand story in `BRAND.md`.
