@@ -11,7 +11,7 @@ if (toggle && links) {
   });
 }
 
-// Fade sections in once, as they arrive. Nothing moves, nothing loops.
+// Gentle fade and rise as sections arrive, replaying up and down.
 var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var items = document.querySelectorAll(".reveal");
 if (reduced || !("IntersectionObserver" in window)) {
@@ -19,12 +19,9 @@ if (reduced || !("IntersectionObserver" in window)) {
 } else {
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("in");
-        io.unobserve(entry.target);
-      }
+      entry.target.classList.toggle("in", entry.isIntersecting);
     });
-  }, { threshold: 0.08 });
+  }, { threshold: 0.1, rootMargin: "0px 0px -32px 0px" });
   items.forEach(function (el) { io.observe(el); });
 }
 
