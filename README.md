@@ -2,7 +2,7 @@
 
 LampByte builds small AI tools that solve one problem each. Built in public from Kathmandu.
 
-Live site: https://diwashui.github.io/lampbyte/
+Live site: https://lampbyte.pages.dev/ (backup: https://diwashui.github.io/lampbyte/)
 
 ## Products
 
