@@ -357,3 +357,30 @@ h1, h2 { text-wrap: balance; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .cta-inner { padding: 40px 24px; }
 }
+
+/* Hero brand panel: LampByte first, no product card */
+.brand-panel {
+  background: var(--bg-alt); border: 1px solid var(--border); border-radius: 14px;
+  padding: 40px 36px 30px; text-align: center;
+  box-shadow: 0 12px 32px rgba(27,24,19,.06);
+}
+.brand-panel-mark { width: 84px; height: 84px; margin: 0 auto 16px; }
+.brand-panel-name { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+.brand-panel-name .byte { color: var(--amber); }
+.brand-panel-tagline { color: var(--muted); font-size: 1.05rem; margin: 8px auto 26px; max-width: 340px; }
+.brand-panel-rows { list-style: none; margin: 0; padding: 0; text-align: left; }
+.brand-panel-rows li {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 20px;
+  padding: 14px 2px 14px 24px; border-top: 1px solid var(--border); position: relative;
+}
+.brand-panel-rows li::before {
+  content: ""; position: absolute; left: 2px; top: 50%; transform: translateY(-50%);
+  width: 8px; height: 8px; background: var(--amber-bright); border-radius: 2px;
+}
+.brand-panel-rows span { color: var(--muted); }
+.brand-panel-rows strong { font-weight: 650; text-align: right; white-space: nowrap; }
+@media (max-width: 480px) {
+  .brand-panel { padding: 32px 24px 22px; }
+  .brand-panel-rows li { flex-direction: column; gap: 2px; }
+  .brand-panel-rows strong { text-align: left; }
+}
