@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assessment for Coaches. LampByte</title>
+  <meta name="description" content="LampByte Assessment turns a coach or consultant framework into a scored 2 minute lead assessment with category breakdown and qualified summary.">
+  <link rel="icon" type="image/png" href="logo-512.png">
+  <link rel="canonical" href="https://lampbyte.pages.dev/assessment.html">
+  <meta property="og:title" content="Assessment for Coaches. LampByte">
+  <meta property="og:description" content="A scored lead assessment for coaches and consultants, built around your framework.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://lampbyte.pages.dev/logo-512.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="tools.css">
+</head>
+<body>
+  <header class="site-header"><div class="wrap nav">
+    <a class="brand" href="index.html"><img src="logo-mark.png" alt="" width="34" height="34"><span>Lamp<span class="byte">Byte</span></span></a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="products.html" class="active">Products</a></li><li><a href="services.html">Services</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html" class="nav-cta">Contact</a></li></ul>
+  </div></header>
+  <main><div class="tool-shell"><div class="wrap">
+    <div class="tool-head">
+      <span class="eyebrow">LampByte Assessment</span>
+      <h1>Turn profile views into qualified leads.</h1>
+      <p class="lead">A 2 minute scored assessment built around a coach or consultant framework. Visitors answer, get a clear result, and you receive a qualified summary instead of a cold DM. Try the business readiness version below.</p>
+      <div class="price-line"><span><strong>$99 fixed</strong> for your branded assessment</span><span>First few pilots free</span><span>Care from $19/month, optional</span></div>
+    </div>
+    <div class="tool-grid">
+      <section class="panel" aria-labelledby="quiz-title">
+        <h2 id="quiz-title">Business readiness assessment</h2>
+        <div class="field"><label for="bizName">Your name or business</label><input id="bizName" type="text" placeholder="Example: Maya Coaching"></div>
+        <div class="field"><label for="programName">Program or offer</label><input id="programName" type="text" placeholder="Example: 8 week client growth program"></div>
+        <form id="quizForm">
+          <div id="questions"></div>
+          <div class="field"><label for="leadEmail">Email for your result summary</label><input id="leadEmail" type="email" placeholder="you@example.com" autocomplete="email"><p class="hint">Stored only in this browser on this device. Nothing is sent to LampByte from this page. In a client version, summaries go to the coach inbox or CRM.</p></div>
+          <div class="btn-row"><button class="btn btn-amber" type="submit">See my score</button><button class="btn btn-ghost" id="resetBtn" type="button">Reset</button></div>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <section class="panel alt-panel" aria-labelledby="result-title">
+        <h2 id="result-title">Your result</h2>
+        <div id="results"><div class="empty">Answer the 8 questions and your score, category breakdown and next step will appear here.</div></div>
+        <div class="btn-row" id="exportRow" hidden><button class="btn btn-amber btn-small" id="copyBtn" type="button">Copy summary</button><button class="btn btn-ghost btn-small" id="downloadBtn" type="button">Download .txt</button></div>
+        <p class="status" id="exportStatus" role="status" aria-live="polite"></p>
+        <div class="note-box" style="margin-top:20px"><strong>How coaches use this:</strong> link it in your profile, posts and lead magnet. Every completed assessment arrives pre-qualified, with the weakest category named, so your first reply can be specific instead of generic.</div>
+      </section>
+    </div>
+    <section>
+      <div class="section-head"><span class="eyebrow">Built around your framework</span><h2>Your questions. Your scoring. Your brand.</h2><p>We turn the framework you already teach into questions, scoring bands and a result page that sounds like you, then connect summaries to where you already work.</p></div>
+      <div class="grid-3">
+        <article class="card"><h3>Qualified before the call</h3><p>Score, category breakdown and contact details in one summary, so you know who is ready and who needs nurture.</p></article>
+        <article class="card"><h3>Shown working first</h3><p>We build your assessment from your framework before payment talk. If the result page does not feel right, you do not pay.</p></article>
+        <article class="card"><h3>Fixed price</h3><p>Your branded assessment is $99 fixed, first few pilots free, care from $19 a month if you want updates handled.</p><a class="card-link" href="contact.html">Ask for a pilot</a></article>
+      </div>
+    </section>
+  </div></div></main>
+  <footer><div class="wrap">
+    <div class="footer-grid">
+      <div><a class="brand" href="index.html"><img src="logo-mark.png" alt="" width="34" height="34"><span>Lamp<span class="byte">Byte</span></span></a><p>Small AI tools that solve one problem each. Remote-first, building in public, working with clients worldwide.</p></div>
+      <div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h4>Products</h4><ul><li><a href="shortlist.html">Shortlist</a></li><li><a href="assessment.html">Assessment</a></li><li><a href="product-copy.html">Product Copy</a></li><li><a href="https://joblens-kohl.vercel.app" target="_blank" rel="noopener">JobLens</a></li></ul></div>
+      <div><h4>Connect</h4><ul><li><a href="https://www.linkedin.com/company/lampbyte/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.instagram.com/lampbytehq/" target="_blank" rel="noopener">Instagram</a></li><li><a href="mailto:diwashshrestha160@gmail.com">Email us</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>&copy; 2026 LampByte. All rights reserved.</span><span>Remote-first. Worldwide.</span></div>
+  </div></footer>
+  <script src="main.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    var QUESTIONS = [
+      {cat:"Offer", q:"How clear is your main offer to a first-time visitor?", options:[["Not clear yet","People ask what exactly I sell."],["Somewhat clear","The basics are there, the outcome is fuzzy."],["Clear","Outcome, who it is for and price range are obvious."],["Very clear","Visitors repeat my promise back to me."]]},
+      {cat:"Offer", q:"How proven is the result your offer promises?", options:[["Unproven","No clients or results yet."],["Early proof","A few clients, results are informal."],["Documented proof","Testimonials and outcomes I can show."],["Strong proof","Repeatable results across many clients."]]},
+      {cat:"Audience", q:"How well do you know the exact person you serve?", options:[["Everyone","I help anyone who needs it."],["Broad niche","A group, but their pains are guesses."],["Specific person","I can describe their week and their words."],["Deep insight","I know their objections before they say them."]]},
+      {cat:"Audience", q:"How large and reachable is your audience today?", options:[["Starting out","Under 500 followers, mostly people I know."],["Growing","500 to 5,000, some engagement."],["Established","5,000 plus, regular comments and DMs."],["Strong channel","Email list or community I can activate."]]},
+      {cat:"Leads", q:"What happens when someone views your profile today?", options:[["Nothing","No link, no next step."],["Weak next step","A link to a generic page or PDF."],["One clear step","Book a call or join a list, stated plainly."],["Qualified step","An assessment or application filters fit first."]]},
+      {cat:"Leads", q:"How consistent is your lead generation each week?", options:[["Random","Only when I remember to post."],["Inconsistent","Good weeks and silent weeks."],["Steady","Content or outreach every week."],["System","Content, lead magnet and follow-up run together."]]},
+      {cat:"Sales", q:"How do sales conversations usually start?", options:[["Cold and awkward","I pitch before I understand their problem."],["Discovery first","I ask questions, then offer if it fits."],["Pre-qualified","They arrive knowing the offer and price range."],["Application based","Only qualified people reach a call."]]},
+      {cat:"Sales", q:"How ready are you to take on new clients this month?", options:[["Not ready","Delivery would break if people said yes."],["Tight","One or two clients maximum."],["Ready","Capacity and onboarding are in place."],["Ready to scale","Waitlist, cohort or team can absorb demand."]]}
+    ];
+    var lastSummary = "";
+    function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+    var wrap = document.getElementById("questions");
+    wrap.innerHTML = QUESTIONS.map(function(item, qi){
+      return '<fieldset class="question"><legend>' + (qi+1) + '. ' + esc(item.q) + '</legend><div class="options">'
+        + item.options.map(function(opt, oi){
+            return '<label class="option"><input type="radio" name="q' + qi + '" value="' + oi + '"><span><strong>' + esc(opt[0]) + '</strong>' + esc(opt[1]) + '</span></label>';
+          }).join("") + '</div></fieldset>';
+    }).join("");
+    function band(score){
+      if (score >= 80) return ["Ready to scale","Your foundations are strong. The highest return move is a qualified lead system that filters fit before calls, so growth does not eat your calendar."];
+      if (score >= 60) return ["Ready to grow","You have a real offer and audience. Tighten the weakest category below, then add a scored assessment so leads arrive pre-qualified."];
+      if (score >= 40) return ["Building momentum","The pieces exist but they are not connected yet. Fix the weakest category first, then make one clear next step on your profile."];
+      return ["Foundation stage","Start with offer clarity and one specific person. An assessment works best once the promise is clear, and we can help shape both together."];
+    }
+    document.getElementById("quizForm").addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var answers = [], missing = [];
+      QUESTIONS.forEach(function(item, qi){
+        var picked = document.querySelector('input[name="q' + qi + '"]:checked');
+        if (!picked) missing.push(qi+1); else answers.push({cat:item.cat, q:item.q, label:item.options[Number(picked.value)][0], score:Number(picked.value)});
+      });
+      var status = document.getElementById("status");
+      if (missing.length) {status.textContent = "Answer question" + (missing.length>1?"s ":" ") + missing.join(", ") + " to see your score.";status.className="status error";return;}
+      status.textContent = ""; status.className = "status";
+      var total = answers.reduce(function(a,b){return a+b.score;},0);
+      var score = Math.round(total / (QUESTIONS.length*3) * 100);
+      var cats = {};
+      answers.forEach(function(a){cats[a.cat]=cats[a.cat]||{got:0,max:0};cats[a.cat].got+=a.score;cats[a.cat].max+=3;});
+      var catList = Object.keys(cats).map(function(name){return {name:name,pct:Math.round(cats[name].got/cats[name].max*100)};}).sort(function(a,b){return b.pct-a.pct;});
+      var weakest = catList[catList.length-1], strongest = catList[0];
+      var b = band(score);
+      var biz = document.getElementById("bizName").value.trim() || "Your business";
+      var program = document.getElementById("programName").value.trim();
+      var email = document.getElementById("leadEmail").value.trim();
+      var qualified = score >= 60 ? "Qualified lead: ready for a sales conversation." : score >= 40 ? "Warm lead: nurture with one useful resource, then invite." : "Early lead: foundation content first, no hard pitch yet.";
+      document.getElementById("results").innerHTML =
+        '<div class="call-first"><span class="eyebrow">Result for ' + esc(biz) + '</span><h3>' + score + '% · ' + esc(b[0]) + '</h3><p>' + esc(b[1]) + '</p></div>'
+        + catList.map(function(c){return '<div class="category-row"><span>' + esc(c.name) + '</span><div class="progress"><span style="width:' + c.pct + '%"></span></div><strong>' + c.pct + '%</strong></div>';}).join("")
+        + '<p class="label-line">Strongest area</p><p class="verdict">' + esc(strongest.name) + ' at ' + strongest.pct + '%. Lead with this in your content and sales calls.</p>'
+        + '<p class="label-line">Fix first</p><p class="verdict">' + esc(weakest.name) + ' at ' + weakest.pct + '%. This is the bottleneck holding the rest back.</p>'
+        + '<p class="label-line">Lead summary</p><p class="verdict">' + esc(qualified) + (program ? ' Offer assessed: ' + esc(program) + '.' : '') + (email ? ' Email captured locally: ' + esc(email) + '.' : ' No email entered.') + '</p>';
+      document.getElementById("exportRow").hidden = false;
+      lastSummary = "LampByte Assessment summary\nBusiness: " + biz + (program ? "\nOffer: " + program : "") + (email ? "\nEmail: " + email : "")
+        + "\nScore: " + score + "% - " + b[0] + "\n" + b[1]
+        + "\n\nCategory breakdown:\n" + catList.map(function(c){return "- " + c.name + ": " + c.pct + "%";}).join("\n")
+        + "\n\nStrongest: " + strongest.name + " (" + strongest.pct + "%)\nFix first: " + weakest.name + " (" + weakest.pct + "%)"
+        + "\nLead status: " + qualified
+        + "\n\nAnswers:\n" + answers.map(function(a,i){return (i+1) + ". [" + a.cat + "] " + a.q + " -> " + a.label;}).join("\n")
+        + "\n\nGenerated with LampByte Assessment, lampbyte.pages.dev/assessment.html";
+      try { localStorage.setItem("lampbyte-assessment-lead", JSON.stringify({business:biz, program:program, email:email, score:score, band:b[0], savedAt:new Date().toISOString()})); } catch(e) {}
+      document.getElementById("exportStatus").textContent = "Result saved in this browser only.";
+    });
+    document.getElementById("resetBtn").addEventListener("click", function(){
+      document.getElementById("quizForm").reset();
+      document.getElementById("results").innerHTML = '<div class="empty">Answer the 8 questions and your score, category breakdown and next step will appear here.</div>';
+      document.getElementById("exportRow").hidden = true; lastSummary = "";
+      document.getElementById("status").textContent = "";
+    });
+    document.getElementById("copyBtn").addEventListener("click", function(){
+      var el = document.getElementById("exportStatus"); if (!lastSummary) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(lastSummary).then(function(){el.textContent="Summary copied.";},function(){el.textContent="Copy blocked by the browser. Use Download instead.";});
+      else el.textContent = "Copy is not available in this browser. Use Download instead.";
+    });
+    document.getElementById("downloadBtn").addEventListener("click", function(){
+      if (!lastSummary) return;
+      var blob = new Blob([lastSummary], {type:"text/plain"}), a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = "lampbyte-assessment-summary.txt";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){URL.revokeObjectURL(a.href);}, 1000);
+      document.getElementById("exportStatus").textContent = "Downloaded lampbyte-assessment-summary.txt";
+    });
+  })();
+  </script>
+</body>
+</html>
