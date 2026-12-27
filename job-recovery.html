@@ -36,12 +36,15 @@
         <div class="tool-head">
           <span class="eyebrow">LampByte Job Recovery</span>
           <h1>Jobs you already earned, not slipping away.</h1>
-          <p class="lead">You sent the quote, missed the call, finished the job. Then the day took over. Job Recovery drafts the follow-ups, text-backs and review requests in your words, and gives you one weekly call list, warmest first. Everything runs in your browser, so customer details stay with you and nothing is uploaded.</p>
+          <p class="lead">You sent the quote, missed the call, finished the job. Then the day took over. Paste anything, texts, emails, notes or spreadsheet rows. Job Recovery sorts it and drafts the follow-ups, text-backs and review requests in your words, with one weekly call list, warmest first. No filling fields one by one. Everything runs in your browser, so customer details stay with you and nothing is uploaded.</p>
           <div class="price-line"><span><strong>$199 fixed</strong> for your own branded version</span><span>First few pilots free</span><span>Care from $19/month, optional</span></div>
         </div>
         <div class="tool-grid">
           <section class="panel" aria-labelledby="input-title">
-            <h2 id="input-title">Your business and open work</h2>
+            <h2 id="input-title">Paste it. Done.</h2>
+            <div class="field"><label for="pasteBox">Paste anything: texts, emails, notes, spreadsheet rows</label><textarea id="pasteBox" rows="9" placeholder="john smith bathroom quote $4,000 sent 6 days ago, no reply&#10;missed call sarah lee, leaking shower&#10;mark davis kitchen done, happy"></textarea><p class="hint">One customer per line is enough. Names, jobs, prices and dates are picked out for you. Read in your browser only, nothing is uploaded.</p></div>
+            <div class="field"><label for="fileInput">Or upload a CSV or text file</label><input id="fileInput" type="file" accept=".csv,.txt,.tsv"><p class="hint">Spreadsheet export works. The file is read on this device only.</p></div>
+            <details><summary style="cursor:pointer;font-weight:650;margin:14px 0">Fine-tune manually (optional)</summary>
             <div class="field"><label for="bizName">Business name</label><input id="bizName" type="text" placeholder="Example: Miller Remodeling"></div>
             <div class="field"><label for="ownerName">Your name, as you sign messages</label><input id="ownerName" type="text" placeholder="Example: Tim"></div>
             <div class="field"><label for="trade">Trade</label><input id="trade" type="text" placeholder="Example: remodeling, HVAC, plumbing, roofing"></div>
@@ -55,6 +58,7 @@
             <div class="field"><label for="quotes">Open quotes, one per line</label><textarea id="quotes" placeholder="Name | Job | Price | Days since sent&#10;John Smith | bathroom remodel | 4000 | 6"></textarea><p class="hint">Format: name, job, price, days since you sent the quote, separated by |. Price and days help sort your call list.</p></div>
             <div class="field"><label for="missed">Missed calls, one per line</label><textarea id="missed" placeholder="Name | What they needed&#10;Sarah Lee | leaking water heater"></textarea><p class="hint">Format: name, what they needed, separated by |. Leave the second part out if you do not know yet.</p></div>
             <div class="field"><label for="finished">Finished jobs, one per line</label><textarea id="finished" placeholder="Name | Job done&#10;Mark Davis | kitchen remodel"></textarea><p class="hint">These get a review request draft while the good work is still fresh.</p></div>
+            </details>
             <div class="btn-row">
               <button class="btn btn-amber" id="runBtn" type="button">Draft my messages</button>
               <button class="btn btn-ghost" id="exampleBtn" type="button">Load example</button>
@@ -64,7 +68,7 @@
           </section>
           <section class="panel alt-panel" aria-labelledby="result-title">
             <h2 id="result-title">Your drafts and call list</h2>
-            <div id="results"><div class="empty">Your follow-up drafts, text-backs, review requests and weekly call list will appear here. Load the example to see it work, or enter your own open quotes.</div></div>
+            <div id="results"><div class="empty">Your drafts are being prepared from the notes on the left.</div></div>
             <div class="btn-row" id="exportRow" hidden>
               <button class="btn btn-amber btn-small" id="copyBtn" type="button">Copy everything</button>
               <button class="btn btn-ghost btn-small" id="downloadBtn" type="button">Download .txt</button>
@@ -213,12 +217,93 @@
       document.getElementById("exportRow").hidden = false;
       lastReport = report.join("\n");
     }
+
+    var EXAMPLE_PASTE = [
+      "Miller Remodeling - Tim",
+      "john smith bathroom remodel quote $4,000 sent 6 days ago no reply",
+      "Karen Doyle, kitchen cabinets and counters, $12,500, quote sent 11 days ago",
+      "Mike Torres basement finishing 18000 sent Monday",
+      "Lisa Nguyen deck rebuild $6,500 sent 15 days ago still quiet",
+      "missed call Sarah Lee leaking shower valve",
+      "David Brooks called while on site, missed it, wants mudroom addition quote",
+      "Mark Davis kitchen remodel done last week, very happy",
+      "Emily Hart bathroom refresh finished"
+    ].join("\n");
+    var JOB_WORDS = ["bathroom remodel","bathroom refresh","kitchen remodel","kitchen cabinets and counters","kitchen cabinets","basement finishing","deck rebuild","mudroom addition","water heater","shower valve","roof replacement","roof repair","furnace","air conditioning","hvac","plumbing","drain","flooring","painting","landscaping","fence","windows","bathroom","kitchen","basement","deck","roof","addition","remodel"];
+    function titleCase(t){return t.replace(/\w\S*/g,function(w){return w.charAt(0).toUpperCase()+w.slice(1).toLowerCase();});}
+    function extractName(line){
+      var m = line.match(/\b([A-Z][a-z]+ [A-Z][a-z]+)\b/);
+      if (m) return m[1];
+      var clean = line.replace(/^(missed call|called|quote for|follow up)\s+/i,"").replace(/[^a-zA-Z ]/g," ").trim().split(/\s+/);
+      var stop = {bathroom:1,kitchen:1,roof:1,quote:1,missed:1,call:1,done:1,finished:1,sent:1};
+      var words = clean.filter(function(w){return w.length>1 && !stop[w.toLowerCase()];});
+      return words.length>=2 ? titleCase(words[0]+" "+words[1]) : (words[0]?titleCase(words[0]):"Customer");
+    }
+    function extractJob(line){
+      var low = line.toLowerCase();
+      for (var i=0;i<JOB_WORDS.length;i++) if (low.indexOf(JOB_WORDS[i])>-1) return JOB_WORDS[i];
+      return "";
+    }
+    function extractPrice(line){
+      var m = line.match(/\$\s?([\d,]+(?:\.\d+)?)/);
+      if (m) return parseFloat(m[1].replace(/,/g,""))||0;
+      var nums = line.match(/\b\d{3,6}\b/g)||[];
+      for (var i=0;i<nums.length;i++){var n=parseFloat(nums[i]); if(n>=500 && n<1000000) return n;}
+      return 0;
+    }
+    function extractDays(line){
+      var low=line.toLowerCase(), m=low.match(/(\d+)\s*days?\s*ago/);
+      if(m) return parseInt(m[1],10);
+      if(/yesterday/.test(low)) return 1;
+      if(/last week/.test(low)) return 7;
+      var days=["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
+      for(var i=0;i<7;i++){ if(new RegExp("\\b"+days[i]+"\\b").test(low)){ var diff=(new Date().getDay()-i+7)%7; return diff===0?7:diff; } }
+      var d=line.match(/\b(\d{4}-\d{2}-\d{2}|\d{1,2}\/\d{1,2}\/\d{2,4})\b/);
+      if(d){var t=Date.parse(d[1]); if(!isNaN(t)) return Math.max(0,Math.round((Date.now()-t)/86400000));}
+      return 3;
+    }
+    function parsePaste(raw){
+      var out={biz:"",owner:"",quotes:[],missed:[],finished:[]};
+      lines(raw).forEach(function(line){
+        var low=line.toLowerCase();
+        if(!out.biz && line.indexOf("-")>-1 && !/\$/.test(line) && line.length<60){
+          var hp=line.split("-").map(function(x){return x.trim();});
+          if(hp.length===2 && hp[0] && hp[1].split(/\s+/).length<=2){out.biz=hp[0];out.owner=hp[1];return;}
+        }
+        if(/^(name|customer|job|price|date)[,\t|]/.test(low)) return; // csv header
+        var name=extractName(line), job=extractJob(line);
+        if(/missed|voicemail|called/.test(low)){
+          out.missed.push({name:name,detail:job?("a "+job):"your call"});
+        } else if(/\b(done|finished|completed|wrapped up)\b/.test(low)){
+          out.finished.push({name:name,detail:job||"recent job"});
+        } else if(name!=="Customer" || job || extractPrice(line)){
+          out.quotes.push({name:name,job:job||"your job",price:extractPrice(line),days:extractDays(line)});
+        }
+      });
+      return out;
+    }
+    function fillManual(d){
+      if(d.biz) document.getElementById("bizName").value=d.biz;
+      if(d.owner) document.getElementById("ownerName").value=d.owner;
+      document.getElementById("quotes").value=d.quotes.map(function(q){return q.name+" | "+q.job+" | "+q.price+" | "+q.days;}).join("\n");
+      document.getElementById("missed").value=d.missed.map(function(m){return m.name+" | "+m.detail;}).join("\n");
+      document.getElementById("finished").value=d.finished.map(function(f){return f.name+" | "+f.detail;}).join("\n");
+    }
+    function runFromPaste(){
+      var d=parsePaste(document.getElementById("pasteBox").value);
+      if(!d.quotes.length && !d.missed.length && !d.finished.length){setStatus("Paste a few lines, one customer per line, and drafts appear here.",true);return;}
+      fillManual(d);
+      var ctx={biz:d.biz||document.getElementById("bizName").value.trim(),owner:d.owner||document.getElementById("ownerName").value.trim(),trade:document.getElementById("trade").value.trim(),tone:document.getElementById("tone").value};
+      render(ctx,generate(ctx,d.quotes,d.missed,d.finished));
+      setStatus("Sorted "+d.quotes.length+" open quotes, "+d.missed.length+" missed calls and "+d.finished.length+" finished jobs from your paste. Nothing left your browser.");
+    }
     function setStatus(msg, error){var el = document.getElementById("status");el.textContent = msg;el.className = "status" + (error ? " error" : "");}
     function copyText(text, el, okMsg){
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){el.textContent = okMsg;}, function(){el.textContent = "Copy blocked by the browser. Use Download instead.";});
       else el.textContent = "Copy is not available in this browser. Use Download instead.";
     }
     document.getElementById("runBtn").addEventListener("click", function(){
+      if (document.getElementById("pasteBox").value.trim()) { runFromPaste(); return; }
       var ctx = {biz: document.getElementById("bizName").value.trim(), owner: document.getElementById("ownerName").value.trim(), trade: document.getElementById("trade").value.trim(), tone: document.getElementById("tone").value};
       var quotes = parseQuotes(document.getElementById("quotes").value);
       var missed = parsePairs(document.getElementById("missed").value, "your call");
@@ -233,18 +318,12 @@
       copyText(blocks[Number(btn.getAttribute("data-copy"))] || "", document.getElementById("exportStatus"), "Draft copied. Paste it into your text or email.");
     });
     document.getElementById("exampleBtn").addEventListener("click", function(){
-      document.getElementById("bizName").value = "Miller Remodeling";
-      document.getElementById("ownerName").value = "Tim";
-      document.getElementById("trade").value = "remodeling";
-      document.getElementById("tone").value = "friendly";
-      document.getElementById("quotes").value = ["John Smith | bathroom remodel | 4000 | 6","Karen Doyle | kitchen cabinets and counters | 12500 | 11","Mike Torres | basement finishing | 18000 | 3","Lisa Nguyen | deck rebuild | 6500 | 15"].join("\n");
-      document.getElementById("missed").value = ["Sarah Lee | a leaking shower valve","David Brooks | a quote for a mudroom addition"].join("\n");
-      document.getElementById("finished").value = ["Mark Davis | kitchen remodel","Emily Hart | bathroom refresh"].join("\n");
-      setStatus("Example loaded. Press Draft my messages.");
+      document.getElementById("pasteBox").value = EXAMPLE_PASTE;
+      runFromPaste();
     });
     document.getElementById("clearBtn").addEventListener("click", function(){
-      ["bizName","ownerName","trade","quotes","missed","finished"].forEach(function(id){document.getElementById(id).value = "";});
-      document.getElementById("results").innerHTML = '<div class="empty">Your follow-up drafts, text-backs, review requests and weekly call list will appear here. Load the example to see it work, or enter your own open quotes.</div>';
+      ["pasteBox","bizName","ownerName","trade","quotes","missed","finished"].forEach(function(id){document.getElementById(id).value = "";});
+      document.getElementById("results").innerHTML = '<div class="empty">Your drafts are being prepared from the notes on the left.</div>';
       document.getElementById("exportRow").hidden = true; lastReport = ""; blocks = []; setStatus("");
     });
     document.getElementById("copyBtn").addEventListener("click", function(){ if (lastReport) copyText(lastReport, document.getElementById("exportStatus"), "Everything copied."); });
@@ -256,6 +335,16 @@
       setTimeout(function(){URL.revokeObjectURL(a.href);}, 1000);
       document.getElementById("exportStatus").textContent = "Downloaded lampbyte-job-recovery.txt";
     });
+    var pasteTimer;
+    document.getElementById("pasteBox").addEventListener("input", function(){ clearTimeout(pasteTimer); pasteTimer=setTimeout(runFromPaste, 400); });
+    document.getElementById("fileInput").addEventListener("change", function(e){
+      var f=e.target.files && e.target.files[0]; if(!f) return;
+      var reader=new FileReader();
+      reader.onload=function(){ document.getElementById("pasteBox").value=String(reader.result||"").replace(/\t/g,", "); runFromPaste(); };
+      reader.readAsText(f);
+    });
+    document.getElementById("pasteBox").value = EXAMPLE_PASTE;
+    runFromPaste();
   })();
   </script>
 </body>

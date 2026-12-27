@@ -50,12 +50,15 @@
         <div class="tool-head">
           <span class="eyebrow">LampByte Client Report</span>
           <h1>The monthly report, without the monthly scramble.</h1>
-          <p class="lead">Paste the numbers and your rough notes. Client Report drafts a clean, client-ready report: headline summary, numbers table, what changed and why, work done, and next steps. Everything runs in your browser, so client numbers stay with you and nothing is uploaded.</p>
+          <p class="lead">Paste anything, numbers, notes, emails or spreadsheet rows. No filling fields one by one. Client Report sorts it and drafts a clean, client-ready report: headline summary, numbers table, what changed and why, work done, and next steps. Everything runs in your browser, so client numbers stay with you and nothing is uploaded.</p>
           <div class="price-line"><span><strong>$149 fixed</strong> for your own branded version</span><span>First few pilots free</span><span>Care from $19/month, optional</span></div>
         </div>
         <div class="tool-grid">
           <section class="panel" aria-labelledby="input-title">
-            <h2 id="input-title">This month, in rough notes</h2>
+            <h2 id="input-title">Paste it. Done.</h2>
+            <div class="field"><label for="pasteBox">Paste anything: texts, emails, notes, spreadsheet rows</label><textarea id="pasteBox" rows="10" placeholder="reach 48,200 up 32%&#10;posted 14 reels&#10;next: launch the January series"></textarea><p class="hint">Numbers, work done and next steps are picked out for you. Read in your browser only, nothing is uploaded.</p></div>
+            <div class="field"><label for="fileInput">Or upload a CSV or text file</label><input id="fileInput" type="file" accept=".csv,.txt,.tsv"><p class="hint">Spreadsheet export works. The file is read on this device only.</p></div>
+            <details><summary style="cursor:pointer;font-weight:650;margin:14px 0">Fine-tune manually (optional)</summary>
             <div class="field"><label for="agencyName">Agency name</label><input id="agencyName" type="text" placeholder="Example: Northlight Social"></div>
             <div class="field"><label for="clientName">Client name</label><input id="clientName" type="text" placeholder="Example: Bloom Bakery"></div>
             <div class="field"><label for="month">Month</label><input id="month" type="text" placeholder="Example: November 2026"></div>
@@ -70,6 +73,7 @@
             <div class="field"><label for="numbers">Key numbers, one per line</label><textarea id="numbers" placeholder="Label: value&#10;Reach: 48,200 (+32%)&#10;Profile visits: 3,140 (+18%)"></textarea><p class="hint">Format: label, colon, value. Add a change in brackets like (+32%) and the report will explain it.</p></div>
             <div class="field"><label for="done">What was done, one item per line</label><textarea id="done" placeholder="Posted 14 reels and 8 carousels&#10;Ran the holiday pre-order campaign"></textarea></div>
             <div class="field"><label for="next">Next steps, one item per line</label><textarea id="next" placeholder="Launch the January menu series&#10;Test two posting times"></textarea></div>
+            </details>
             <div class="btn-row">
               <button class="btn btn-amber" id="runBtn" type="button">Build the report</button>
               <button class="btn btn-ghost" id="exampleBtn" type="button">Load example</button>
@@ -79,7 +83,7 @@
           </section>
           <section class="panel alt-panel" aria-labelledby="result-title">
             <h2 id="result-title">Client-ready report</h2>
-            <div id="results"><div class="empty">Your client-ready report will appear here. Load the example to see it work, or enter this month's numbers and notes.</div></div>
+            <div id="results"><div class="empty">Your report is being prepared from the notes on the left.</div></div>
             <div class="btn-row" id="exportRow" hidden>
               <button class="btn btn-amber btn-small" id="copyBtn" type="button">Copy report</button>
               <button class="btn btn-ghost btn-small" id="downloadBtn" type="button">Download .txt</button>
@@ -191,8 +195,83 @@
       report.push("", "Generated with LampByte Client Report, lampbyte.pages.dev/client-report.html");
       lastReport = report.join("\n");
     }
+
+    var EXAMPLE_PASTE = [
+      "Northlight Social for Bloom Bakery, November 2026, social media management",
+      "reach 48,200 up 32%",
+      "profile visits 3,140 (+18%)",
+      "new followers 612 +9%",
+      "orders from social 148 up 41%",
+      "cost per order $6.20 down 12%",
+      "posted 14 reels and 8 carousels, morning bake series did best",
+      "ran the holiday pre-order campaign across posts and stories",
+      "replied to comments and messages within one working day",
+      "refreshed profile highlights and pinned the menu",
+      "next: launch the January menu series, two behind-the-counter reels a week",
+      "plan: test an earlier weekday posting time",
+      "next: simple pre-order reminder for weekend specials"
+    ].join("\n");
+    var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+    function parsePaste(raw){
+      var out={agency:"",client:"",month:"",service:"",numbers:[],done:[],next:[]};
+      lines(raw).forEach(function(line){
+        var low=line.toLowerCase();
+        var mm=line.match(new RegExp("\\b("+MONTHS.join("|")+")\\s+\\d{4}\\b","i"));
+        if(mm && !out.month && (line.indexOf(" for ")>-1 || line.split(",").length>=3)){
+          out.month=mm[0];
+          var head=line.split(",")[0];
+          var fp=head.split(/\s+for\s+/i);
+          if(fp.length===2){out.agency=fp[0].trim();out.client=fp[1].trim();}
+          var parts=line.split(",").map(function(x){return x.trim();});
+          if(parts.length>=3) out.service=parts[parts.length-1];
+          return;
+        }
+        if(/^(next|plan|up next|coming up)\b[:\-]?/.test(low)){
+          out.next.push(line.replace(/^(next|plan|up next|coming up)\b[:\-]?\s*/i,""));
+          return;
+        }
+        // number line: label words, then a value, optional % change
+        var nm=line.match(/^([^0-9$]+?)[:\s,]*(\$?[\d,]+(?:\.\d+)?)\s*(?:\(([^)]*)\)|((?:up|down|\+|-)\s*\d+(?:\.\d+)?\s*%))?\s*$/i);
+        var csv=line.split(/[,\t;]/).map(function(x){return x.trim();});
+        if(csv.length>=2 && /\d/.test(csv[1]) && !/\d/.test(csv[0]) && csv[0].length<40 && line.indexOf("%")>-1===false && csv.length===2 && /^[\d$]/.test(csv[1])){
+          out.numbers.push({label:csv[0],value:csv[1],change:null}); return;
+        }
+        if(nm && nm[1].trim().length>=2 && nm[1].trim().split(/\s+/).length<=5){
+          var label=nm[1].replace(/[:,\-]+$/,"").trim();
+          label=label.charAt(0).toUpperCase()+label.slice(1);
+          var change=null, cm=(line.match(/([+-]\d+(?:\.\d+)?)\s*%/)||line.match(/\bup\s+(\d+(?:\.\d+)?)\s*%/i)||line.match(/\bdown\s+(\d+(?:\.\d+)?)\s*%/i));
+          if(cm){ change=parseFloat(cm[1]); if(/\bdown\b/i.test(line) && change>0) change=-change; }
+          var value=nm[2]+(change!==null?" ("+(change>0?"+":"")+change+"%)":"");
+          out.numbers.push({label:label,value:value,change:change});
+          return;
+        }
+        if(/\b(launch|test|build|start|introduce)\b/.test(low) && /\b(next|january|february|march|april|may|june|july|august|september|october|november|december|week|month)\b/.test(low) && out.done.length){
+          out.next.push(line); return;
+        }
+        if(line.length>8) out.done.push(line);
+      });
+      return out;
+    }
+    function fillManual(d){
+      if(d.agency) document.getElementById("agencyName").value=d.agency;
+      if(d.client) document.getElementById("clientName").value=d.client;
+      if(d.month) document.getElementById("month").value=d.month;
+      if(d.service) document.getElementById("service").value=d.service;
+      document.getElementById("numbers").value=d.numbers.map(function(n){return n.label+": "+n.value;}).join("\n");
+      document.getElementById("done").value=d.done.join("\n");
+      document.getElementById("next").value=d.next.join("\n");
+    }
+    function runFromPaste(){
+      var d=parsePaste(document.getElementById("pasteBox").value);
+      if(!d.numbers.length && !d.done.length){setStatus("Paste a few lines, numbers and notes, and the report appears here.",true);return;}
+      fillManual(d);
+      var ctx={agency:d.agency||document.getElementById("agencyName").value.trim(),client:d.client||document.getElementById("clientName").value.trim(),month:d.month||document.getElementById("month").value.trim(),service:d.service||document.getElementById("service").value.trim(),tone:document.getElementById("tone").value};
+      render(ctx,generate(ctx,d.numbers,d.done,d.next));
+      setStatus("Sorted "+d.numbers.length+" numbers, "+d.done.length+" work items and "+d.next.length+" next steps from your paste. Nothing left your browser.");
+    }
     function setStatus(msg, error){var el = document.getElementById("status");el.textContent = msg;el.className = "status" + (error ? " error" : "");}
     document.getElementById("runBtn").addEventListener("click", function(){
+      if (document.getElementById("pasteBox").value.trim()) { runFromPaste(); return; }
       var ctx = {agency: document.getElementById("agencyName").value.trim(), client: document.getElementById("clientName").value.trim(), month: document.getElementById("month").value.trim(), service: document.getElementById("service").value.trim(), tone: document.getElementById("tone").value};
       var numbers = parseNumbers(document.getElementById("numbers").value);
       var done = lines(document.getElementById("done").value);
@@ -202,19 +281,12 @@
       setStatus("Report built from " + numbers.length + " number" + (numbers.length === 1 ? "" : "s") + ", " + done.length + " work item" + (done.length === 1 ? "" : "s") + " and " + next.length + " next step" + (next.length === 1 ? "" : "s") + ". Nothing left your browser.");
     });
     document.getElementById("exampleBtn").addEventListener("click", function(){
-      document.getElementById("agencyName").value = "Northlight Social";
-      document.getElementById("clientName").value = "Bloom Bakery";
-      document.getElementById("month").value = "November 2026";
-      document.getElementById("service").value = "social media management";
-      document.getElementById("tone").value = "warm";
-      document.getElementById("numbers").value = ["Reach: 48,200 (+32%)","Profile visits: 3,140 (+18%)","New followers: 612 (+9%)","Orders from social: 148 (+41%)","Cost per order: $6.20 (-12%)"].join("\n");
-      document.getElementById("done").value = ["posted 14 reels and 8 carousels, led by the morning bake series","ran the holiday pre-order campaign across posts, stories and highlights","replied to comments and messages within one working day","refreshed the profile highlights and pinned the menu"].join("\n");
-      document.getElementById("next").value = ["launch the January menu series with two behind-the-counter reels a week","test an earlier posting time on weekdays","build a simple pre-order reminder for weekend specials"].join("\n");
-      setStatus("Example loaded. Press Build the report.");
+      document.getElementById("pasteBox").value = EXAMPLE_PASTE;
+      runFromPaste();
     });
     document.getElementById("clearBtn").addEventListener("click", function(){
-      ["agencyName","clientName","month","service","numbers","done","next"].forEach(function(id){document.getElementById(id).value = "";});
-      document.getElementById("results").innerHTML = '<div class="empty">Your client-ready report will appear here. Load the example to see it work, or enter this month\'s numbers and notes.</div>';
+      ["pasteBox","agencyName","clientName","month","service","numbers","done","next"].forEach(function(id){document.getElementById(id).value = "";});
+      document.getElementById("results").innerHTML = '<div class="empty">Your client-ready report will appear here. Paste your notes on the left and the report appears.</div>';
       document.getElementById("exportRow").hidden = true; lastReport = ""; setStatus("");
     });
     document.getElementById("copyBtn").addEventListener("click", function(){
@@ -231,6 +303,16 @@
       document.getElementById("exportStatus").textContent = "Downloaded lampbyte-client-report.txt";
     });
     document.getElementById("printBtn").addEventListener("click", function(){ window.print(); });
+    var pasteTimer;
+    document.getElementById("pasteBox").addEventListener("input", function(){ clearTimeout(pasteTimer); pasteTimer=setTimeout(runFromPaste, 400); });
+    document.getElementById("fileInput").addEventListener("change", function(e){
+      var f=e.target.files && e.target.files[0]; if(!f) return;
+      var reader=new FileReader();
+      reader.onload=function(){ document.getElementById("pasteBox").value=String(reader.result||""); runFromPaste(); };
+      reader.readAsText(f);
+    });
+    document.getElementById("pasteBox").value = EXAMPLE_PASTE;
+    runFromPaste();
   })();
   </script>
 </body>
