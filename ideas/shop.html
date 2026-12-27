@@ -84,6 +84,7 @@ Noah wants black hoodie M $35, address 9 Hill Street, Boston, cash on delivery</
 <section class="panel"><h2>Step 1. Upload garment</h2>
 <div class="field"><label for="photo">Garment photo</label><input type="file" id="photo" accept="image/*"></div>
 <div class="field"><label for="title">Design name</label><input type="text" id="title" value="Emerald festive lehenga"></div>
+<div class="field"><label for="shopName">Shop name</label><input type="text" id="shopName" value="Your Shop"></div>
 <div class="field"><label for="price">Price</label><input type="text" id="price" value="$120"></div>
 <div class="field"><label for="gtype">Detected garment</label><select id="gtype"><option value="">Upload a photo, detecting...</option><option>Shirt</option><option>T-shirt</option><option>Dress</option><option>Saree</option><option>Kurti</option><option>Hoodie</option><option>Jacket</option><option>Pants</option><option>Skirt</option><option>Shoes</option><option>Bag</option></select><p class="hint" id="detectStatus">Detection runs in your browser. Wrong guess? Pick the right one.</p></div>
 <div class="field"><label>Step 2. Choose size</label><div style="display:flex;gap:10px" id="sizeRow">
@@ -93,16 +94,23 @@ Noah wants black hoodie M $35, address 9 Hill Street, Boston, cash on delivery</
 <button type="button" class="tab genderBtn on" data-gender="woman">Woman</button><button type="button" class="tab genderBtn" data-gender="man">Man</button></div>
 <img id="modelPreview" src="../assets/model-woman-m.jpg" alt="Chosen model" style="width:100%;max-width:160px;aspect-ratio:9/16;object-fit:cover;border-radius:14px;border:2px solid var(--amber);display:block;margin:0 auto">
 <p class="hint" id="modelLabel" style="text-align:center">Woman, size M model</p></div>
-<div class="btn-row"><button class="btn btn-amber" id="generate">Generate model photo</button></div>
+<div class="btn-row"><button class="btn btn-amber" id="generate">Generate ad model photo</button></div>
 <p class="status" id="status2">Step 3. Tap Generate. Model photo appears here in about 30 seconds.</p>
 </section>
-<section class="panel alt-panel"><h2>Your model photo</h2>
-<div id="genPlaceholder" style="border:2px dashed var(--border);border-radius:16px;padding:48px 20px;text-align:center;color:var(--muted)">Your model photo will appear here</div>
+<section class="panel alt-panel"><h2>Your ad model photo</h2>
+<div id="genPlaceholder" style="border:2px dashed var(--border);border-radius:16px;padding:48px 20px;text-align:center;color:var(--muted)">Your ad model photo will appear here</div>
 <div id="genResult" hidden><img id="genImg" alt="Your garment on a model" style="width:100%;border-radius:16px;border:2px solid var(--amber)"><div class="btn-row" style="margin-top:10px"><a class="btn btn-amber btn-small" id="genDownload" download="lampbyte-model-photo.png">Download model photo</a><a class="btn btn-ghost btn-small" href="https://www.instagram.com/lampbytehq">Get human checked version free</a></div></div>
-<div id="catalogWrap" hidden style="margin-top:22px"><h3>Catalog card</h3><div style="border:1px solid var(--border);border-radius:16px;overflow:hidden;max-width:340px"><img id="cardImg" alt="Catalog card model photo" style="width:100%;display:block"><div class="catalog-card"><strong id="cardTitle">Your design</strong><span id="cardPrice">$120</span><div id="cardSizes">Sizes M. DM to order.</div></div></div></div>
-<h3 style="margin-top:22px">Caption</h3>
+<div id="packWrap" hidden style="margin-top:22px"><h3>Your selling pack</h3>
+<p class="hint">Made from your generated model photo. Download each, post and forward.</p>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+<figure style="margin:0"><canvas id="adCanvas" width="1080" height="1350" style="width:100%;border-radius:12px;border:2px solid var(--amber)"></canvas><figcaption class="hint" style="text-align:center"><strong>Ad image</strong> 1080x1350</figcaption><button class="btn btn-amber btn-small" data-dl="adCanvas" data-name="lampbyte-ad.png" style="width:100%">Download ad</button></figure>
+<figure style="margin:0"><canvas id="catalogCanvas" width="1080" height="1350" style="width:100%;border-radius:12px;border:1px solid var(--border)"></canvas><figcaption class="hint" style="text-align:center"><strong>Catalog card</strong> WhatsApp forward</figcaption><button class="btn btn-amber btn-small" data-dl="catalogCanvas" data-name="lampbyte-catalog.png" style="width:100%">Download catalog</button></figure>
+<figure style="margin:0"><canvas id="reelCanvas" width="1080" height="1920" style="width:100%;border-radius:12px;border:1px solid var(--border)"></canvas><figcaption class="hint" style="text-align:center"><strong>Reel cover</strong> 1080x1920</figcaption><button class="btn btn-amber btn-small" data-dl="reelCanvas" data-name="lampbyte-reel-cover.png" style="width:100%">Download reel cover</button></figure>
+</div>
+<h3 style="margin-top:22px">Caption and hashtags</h3>
 <div class="summary-box" id="caption"></div>
-<div class="btn-row"><button class="btn btn-amber btn-small" id="copyCaption">Copy caption</button><button class="btn btn-ghost btn-small" id="download">Download catalog card</button></div>
+<div class="btn-row"><button class="btn btn-amber btn-small" id="copyCaption">Copy caption</button><button class="btn btn-ghost btn-small" id="sharePack">Share caption</button></div>
+</div>
 </section></div>
 </div>
 
@@ -155,33 +163,19 @@ let t;inp.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(runOrders,4
 document.getElementById('copy').onclick=async()=>{await navigator.clipboard.writeText(summary.textContent);statusEl.textContent='Daily summary copied.';};
 renderOrders();
 // photos
-const titleEl=document.getElementById('title'),priceEl=document.getElementById('price'),sizesEl=document.getElementById('sizes'),caption=document.getElementById('caption'),status2=document.getElementById('status2');
+const titleEl=document.getElementById('title'),priceEl=document.getElementById('price'),shopEl=document.getElementById('shopName'),sizesEl=document.getElementById('sizes'),caption=document.getElementById('caption'),status2=document.getElementById('status2');
 let photoImg=null;
 function renderPhotos(){
- document.getElementById('cardTitle').textContent=titleEl.value||'Your design';
- document.getElementById('cardPrice').textContent=priceEl.value||'';
- document.getElementById('cardSizes').textContent='Sizes '+(sizesEl.value||'')+'. DM to order.';
- caption.textContent=(titleEl.value||'New design')+' is here.\n'+(priceEl.value?'Price '+priceEl.value+'. ':'')+'Sizes '+(sizesEl.value||'')+'.\nDM to order, shipping worldwide.\n#festivewear #modestfashion #saree #lehenga #boutique #dmtoorder';
+ caption.textContent=(titleEl.value||'New design')+' is here at '+(shopEl.value||'our shop')+'.\n'+(priceEl.value?'Price '+priceEl.value+'. ':'')+'Size '+(sizesEl.value||'')+' shown.\nDM to order.\n#newarrival #boutique #fashion #ootd #shopnow #dmtoorder'; if(window.drawPack)drawPack();
 }
-[titleEl,priceEl,sizesEl].forEach(el=>el.addEventListener('input',renderPhotos));
+[titleEl,priceEl,sizesEl,shopEl].forEach(el=>el.addEventListener('input',renderPhotos));
 document.getElementById('photo').addEventListener('change',e=>{
  const f=e.target.files[0];if(!f)return;
  const url=URL.createObjectURL(f);photoImg=new Image();photoImg.src=url;
  status2.textContent='Photo ready. Pick a model and tap Generate.';
 });
 document.getElementById('copyCaption').onclick=async()=>{await navigator.clipboard.writeText(caption.textContent);status2.textContent='Caption copied.';};
-document.getElementById('download').onclick=()=>{
- const c=document.createElement('canvas');c.width=900;c.height=1200;const x=c.getContext('2d');
- x.fillStyle='#fff8ea';x.fillRect(0,0,900,1200);
- const gen=document.getElementById('genImg');if(gen&&gen.src&&gen.complete&&gen.naturalWidth&&!document.getElementById('genResult').hidden){try{x.drawImage(gen,0,0,900,900);}catch(e){if(photoImg)x.drawImage(photoImg,0,0,900,900);}}else if(photoImg&&photoImg.complete&&photoImg.naturalWidth){x.drawImage(photoImg,0,0,900,900);}
- else{x.fillStyle='#0f766e';x.fillRect(250,80,400,760);x.fillStyle='#f5b942';x.beginPath();x.arc(450,220,70,0,7);x.fill();x.fillStyle='#134e4a';x.beginPath();x.moveTo(250,840);x.lineTo(450,340);x.lineTo(650,840);x.fill();}
- x.fillStyle='#1a1a1a';x.fillRect(0,900,900,300);
- x.fillStyle='#ffffff';x.font='bold 54px sans-serif';x.fillText(titleEl.value||'Your design',50,990,800);
- x.fillStyle='#f5b942';x.font='bold 64px sans-serif';x.fillText(priceEl.value||'',50,1075,800);
- x.fillStyle='#ffffff';x.font='40px sans-serif';x.fillText('Sizes '+(sizesEl.value||'')+'. DM to order.',50,1145,800);
- const a=document.createElement('a');a.download='lampbyte-catalog-card.png';a.href=c.toDataURL('image/png');a.click();
- status2.textContent='Catalog card downloaded.';
-};
+
 
 // connected flow state: detected type + size + model
 let chosenSize='M', chosenGender='woman';
@@ -226,24 +220,22 @@ async function detectGarment(file){
  }
 }
 document.getElementById('photo').addEventListener('change',e=>{const f=e.target.files[0];if(f)detectGarment(f);});
-// live virtual try-on, free Hugging Face Spaces, no key. Quota is per visitor, rotate spaces, DM fallback.
-const SPACES=['https://nymbo-virtual-try-on.hf.space','https://yisol-idm-vton.hf.space'];
+// live virtual try-on, free Hugging Face Spaces, no key. Route by garment type:
+// dress/saree/kurti -> Leffa dress mode first (IDM crops long garments), upper -> IDM steps 30, Kolors fallback.
 let garmentFile=null;
 document.getElementById('photo').addEventListener('change',e=>{garmentFile=e.target.files[0]||null;});
-async function uploadTo(base,blob,name){
+async function uploadTo(base,prefix,blob,name){
  const fd=new FormData();fd.append('files',blob,name);
- const r=await fetch(base+'/upload?upload_id='+Math.random().toString(36).slice(2),{method:'POST',body:fd});
+ const r=await fetch(base+prefix+'/upload?upload_id='+Math.random().toString(36).slice(2),{method:'POST',body:fd});
  if(!r.ok)throw new Error('upload '+r.status);
  return (await r.json())[0];
 }
-async function tryOn(base,personBlob,garmentBlob,desc){
- const person=await uploadTo(base,personBlob,'person.jpg');
- const garment=await uploadTo(base,garmentBlob,'garment.jpg');
+async function queueRun(base,prefix,fn,data){
  const sh=Math.random().toString(36).slice(2,12);
- const join=await fetch(base+'/queue/join',{method:'POST',headers:{'Content-Type':'application/json'},
-  body:JSON.stringify({data:[{background:{path:person},layers:[],composite:null},{path:garment},desc,true,false,20,42],fn_index:2,session_hash:sh})});
+ const join=await fetch(base+prefix+'/queue/join',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({data,fn_index:fn,session_hash:sh})});
  if(!join.ok)throw new Error('join '+join.status);
- const resp=await fetch(base+'/queue/data?session_hash='+sh);
+ const resp=await fetch(base+prefix+'/queue/data?session_hash='+sh);
  const reader=resp.body.getReader(),dec=new TextDecoder();let buf='';
  while(true){
   const {done,value}=await reader.read();if(done)break;
@@ -253,37 +245,114 @@ async function tryOn(base,personBlob,garmentBlob,desc){
    if(!line.startsWith('data:'))continue;
    const msg=JSON.parse(line.slice(5));
    if(msg.msg==='estimation'&&msg.rank>0)status2.textContent='In queue, position '+(msg.rank+1)+'. About 30 seconds once started.';
-   if(msg.msg==='process_starts')status2.textContent='Generating your model photo, about 30 seconds.';
+   if(msg.msg==='process_starts')status2.textContent='Generating your ad model photo, about 30 seconds.';
    if(msg.msg==='process_completed'){
-    if(msg.success&&msg.output.data&&msg.output.data[0])return msg.output.data[0].url;
+    if(msg.success&&msg.output.data&&msg.output.data[0]&&msg.output.data[0].url)return msg.output.data[0].url;
     throw new Error((msg.output&&msg.output.error)||'generation failed');
    }
   }
  }
  throw new Error('connection closed');
 }
+async function idmTryOn(base,personBlob,desc){
+ const person=await uploadTo(base,'',personBlob,'person.jpg');
+ const garment=await uploadTo(base,'',garmentFile,'garment.jpg');
+ return queueRun(base,'',2,[{background:{path:person},layers:[],composite:null},{path:garment},desc,true,false,30,7]);
+}
+async function leffaTryOn(personBlob,garmentType){
+ const base='https://franciszzj-leffa.hf.space';
+ const person=await uploadTo(base,'/gradio_api',personBlob,'person.jpg');
+ const garment=await uploadTo(base,'/gradio_api',garmentFile,'garment.jpg');
+ return queueRun(base,'/gradio_api',2,[{path:person},{path:garment},false,30,2.5,42,'dress_code',garmentType,false]);
+}
+async function kolorsTryOn(personBlob){
+ const base='https://kwai-kolors-kolors-virtual-try-on.hf.space';
+ const person=await uploadTo(base,'',personBlob,'person.jpg');
+ const garment=await uploadTo(base,'',garmentFile,'garment.jpg');
+ return queueRun(base,'',2,[{path:person},{path:garment},42,false]);
+}
+// selling pack canvases, drawn only after generation
+let genImageEl=null;
+function coverDraw(x,img,dx,dy,dw,dh){
+ const sc=Math.max(dw/img.naturalWidth,dh/img.naturalHeight);
+ const sw=dw/sc,sh=dh/sc,sx=(img.naturalWidth-sw)/2,sy=Math.max(0,(img.naturalHeight-sh)*0.18);
+ x.drawImage(img,sx,sy,sw,sh,dx,dy,dw,dh);
+}
+function wrapText(x,text,cx,y,maxW,lh){
+ const words=text.split(' ');let line='';
+ for(const w of words){const t=line?line+' '+w:w;
+  if(x.measureText(t).width>maxW&&line){x.fillText(line,cx,y);line=w;y+=lh;}else line=t;}
+ if(line)x.fillText(line,cx,y);return y;
+}
+window.drawPack=function(){
+ if(!genImageEl||!genImageEl.naturalWidth)return;
+ const shop=shopEl.value||'Your Shop',title=titleEl.value||'New design',price=priceEl.value||'',size='Size '+(sizesEl.value||'M');
+ // Ad 1080x1350
+ let c=document.getElementById('adCanvas'),x=c.getContext('2d');
+ x.fillStyle='#fff8ea';x.fillRect(0,0,1080,1350);coverDraw(x,genImageEl,36,36,1008,1030);
+ x.strokeStyle='#f5b942';x.lineWidth=10;x.strokeRect(20,20,1040,1310);
+ x.textAlign='center';x.fillStyle='#1a1a1a';x.font='800 58px sans-serif';wrapText(x,title,540,1145,960,62);
+ x.fillStyle='#b45309';x.font='800 64px sans-serif';x.fillText(price+'  |  '+size,540,1245);
+ x.fillStyle='#555';x.font='600 40px sans-serif';x.fillText(shop+'  |  DM to order',540,1310);
+ // Catalog 1080x1350
+ c=document.getElementById('catalogCanvas');x=c.getContext('2d');
+ x.fillStyle='#fff';x.fillRect(0,0,1080,1350);coverDraw(x,genImageEl,0,0,1080,980);
+ x.fillStyle='#1a1a1a';x.fillRect(0,980,1080,370);x.textAlign='center';
+ x.fillStyle='#fff';x.font='800 60px sans-serif';wrapText(x,title,540,1085,960,64);
+ x.fillStyle='#f5b942';x.font='800 72px sans-serif';x.fillText(price,540,1195);
+ x.fillStyle='#fff';x.font='600 44px sans-serif';x.fillText(size+'  |  '+shop+'  |  DM to order',540,1275);
+ // Reel cover 1080x1920
+ c=document.getElementById('reelCanvas');x=c.getContext('2d');
+ coverDraw(x,genImageEl,0,0,1080,1920);
+ const gr=x.createLinearGradient(0,1320,0,1920);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.82)');
+ x.fillStyle=gr;x.fillRect(0,1320,1080,600);x.textAlign='center';
+ x.fillStyle='#fff';x.font='800 72px sans-serif';wrapText(x,title,540,1600,960,76);
+ x.fillStyle='#f5b942';x.font='800 84px sans-serif';x.fillText(price,540,1760);
+ x.fillStyle='#fff';x.font='700 48px sans-serif';x.fillText(shop+'  |  DM to order',540,1860);
+};
+document.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>{
+ const a=document.createElement('a');a.download=b.dataset.name;
+ a.href=document.getElementById(b.dataset.dl).toDataURL('image/png');a.click();
+ status2.textContent='Downloaded. Post it, forward it.';
+});
+document.getElementById('sharePack').onclick=async()=>{
+ if(navigator.share){try{await navigator.share({title:titleEl.value,text:caption.textContent});return;}catch(e){}}
+ await navigator.clipboard.writeText(caption.textContent);status2.textContent='Caption copied for sharing.';
+};
 document.getElementById('generate').onclick=async()=>{
  const btn=document.getElementById('generate');
  if(!garmentFile){status2.textContent='Upload your garment photo first.';return;}
  btn.disabled=true;btn.textContent='Generating...';
  status2.textContent='Uploading photo.';
  try{
-  const modelUrl=modelPath();
-  const personBlob=await (await fetch(modelUrl)).blob();
-  let lastErr=null,url=null;
-  for(const base of SPACES){
-   try{url=await tryOn(base,personBlob,garmentFile,(gtypeEl.value||'garment')+', size '+chosenSize+', '+(titleEl.value||''));break;}
-   catch(e){lastErr=e;status2.textContent='First server busy, trying another.';}
+  const personBlob=await (await fetch(modelPath())).blob();
+  const type=(gtypeEl.value||'Garment');
+  const desc=type+', size '+chosenSize+', '+(titleEl.value||'')+', professional fashion advertisement, attractive model, properly fitted, realistic fabric folds and shadows, premium studio lighting, boutique catalog photo';
+  const longGarment=/dress|saree|kurti|skirt/i.test(type);
+  const lowerGarment=/pants/i.test(type);
+  const attempts=longGarment
+   ?[()=>leffaTryOn(personBlob,'dresses'),()=>idmTryOn('https://nymbo-virtual-try-on.hf.space',personBlob,desc),()=>kolorsTryOn(personBlob)]
+   :lowerGarment
+   ?[()=>leffaTryOn(personBlob,'lower_body'),()=>kolorsTryOn(personBlob)]
+   :[()=>idmTryOn('https://nymbo-virtual-try-on.hf.space',personBlob,desc),()=>idmTryOn('https://yisol-idm-vton.hf.space',personBlob,desc),()=>kolorsTryOn(personBlob),()=>leffaTryOn(personBlob,'upper_body')];
+  let url=null,lastErr=null;
+  for(const attempt of attempts){
+   try{url=await attempt();break;}
+   catch(e){lastErr=e;status2.textContent='That server is busy, trying the next.';}
   }
   if(!url)throw lastErr||new Error('failed');
-  const img=document.getElementById('genImg');img.src=url;
+  const img=document.getElementById('genImg');img.crossOrigin='anonymous';img.src=url;
+  await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;});
+  genImageEl=img;
   document.getElementById('genDownload').href=url;
-  document.getElementById('genPlaceholder').hidden=true;document.getElementById('genResult').hidden=false;document.getElementById('cardImg').src=url;document.getElementById('catalogWrap').hidden=false;
-  status2.textContent='Done. Download it, or message us for human checked photo, reel and catalog. First design free.';
+  document.getElementById('genPlaceholder').hidden=true;document.getElementById('genResult').hidden=false;
+  document.getElementById('packWrap').hidden=false;
+  drawPack();
+  status2.textContent='Ad ready. Download ad, catalog and reel cover below. Want human checked version? First design free on Instagram.';
  }catch(e){
-  status2.innerHTML='Free servers are busy right now. Send your photo to us on <a href="https://www.instagram.com/lampbytehq">Instagram @lampbytehq</a> and we return the model photo free, human checked.';
+  status2.innerHTML='Free servers are busy right now. Send your photo to us on <a href="https://www.instagram.com/lampbytehq">Instagram @lampbytehq</a> and we return the ad model photo free, human checked.';
  }
- btn.disabled=false;btn.textContent='Generate model photo';
+ btn.disabled=false;btn.textContent='Generate ad model photo';
 };
 renderPhotos();
 </script></body></html>
