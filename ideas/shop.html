@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LampByte Shop | LampByte</title><meta name="description" content="One product for Instagram and WhatsApp sellers. Orders sorted daily, model photos and catalog ready to post. First week and first design free.">
+<title>LampByte Shop | LampByte</title><link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../favicon.png"><meta name="description" content="One product for Instagram and WhatsApp sellers. Orders sorted daily, model photos and catalog ready to post. First week and first design free.">
 <link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../tools.css"><style>
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0}
 .step{background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
@@ -55,16 +55,15 @@ th{color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.
 <div class="cta-row"><a class="btn-big btn-main" href="https://www.instagram.com/lampbytehq">Message us on Instagram</a><a class="btn-big btn-second" href="#try">Try it</a></div>
 <p class="access">No signup. No app download. No prompt to write. Just send what you already have.</p></div>
 
-<h2>See how it works</h2><video controls muted playsinline preload="metadata" poster="../assets/lampbyte-shop-demo-poster.jpg" style="width:100%;max-width:880px;border-radius:16px;border:1px solid var(--border)" aria-label="How LampByte Shop works, model photos and orders"><source src="../assets/lampbyte-shop-demo.mp4" type="video/mp4"></video>
 <h2 id="try">Try it</h2><p class="lead">Pick a tab. Input on the left, result on the right. Change the input, result updates itself.</p>
 <div class="tabs"><button class="tab on" id="tabOrders">Orders</button><button class="tab" id="tabPhotos">Photos and catalog</button></div>
 
 <div id="panelOrders"><div class="tool-grid">
 <section class="panel"><h2>Today's messy chats</h2><div class="field"><label for="inp">Paste your order chats, messy is fine</label>
-<textarea id="inp" class="tall">Ayesha: blue kurti size M, $25, DHA phase 5, paid easypaisa
-Fatima wants 2 lipsticks $12, address Gulberg Lahore, cash on delivery
-Zainab: black abaya L, $40, deliver Karachi Clifton, paid, delivered yesterday
-Maryam order: kids shoes size 32, $18, Islamabad F-10, not paid yet</textarea><p class="hint">Edit the paste. Runs in your browser, nothing uploaded.</p></div>
+<textarea id="inp" class="tall">Emma: blue kurti size M, $25, 120 Oak Street, Austin, paid
+Olivia wants 2 lipsticks $12, address 45 Pine Road, Denver, cash on delivery
+Sophia: black abaya L, $40, deliver 8 Maple Avenue, Seattle, paid, delivered yesterday
+Ava order: kids shoes size 32, $18, 300 Elm Street, Chicago, not paid yet</textarea><p class="hint">Edit the paste. Runs in your browser, nothing uploaded.</p></div>
 <div class="btn-row"><button class="btn btn-amber" id="go">Make my order list</button></div>
 <p class="status" id="status"></p></section>
 <section class="panel alt-panel"><h2>Your clean order list</h2><div id="out"></div>
@@ -73,25 +72,28 @@ Maryam order: kids shoes size 32, $18, Islamabad F-10, not paid yet</textarea><p
 </div></div>
 
 <div id="panelPhotos" hidden>
-<div style="text-align:center;margin:8px 0 24px"><video controls muted playsinline preload="metadata" poster="../assets/lampbyte-model-demo-poster.jpg" style="width:100%;max-width:360px;aspect-ratio:9/16;border-radius:18px;border:1px solid var(--border)" aria-label="Phone photo to model photo in 24 hours"><source src="../assets/lampbyte-model-demo.mp4" type="video/mp4"></video><p class="hint">Your phone photo in. Model photo and catalog back in 24 hours. First design free.</p></div>
 <h3 style="text-align:center">Real result. Same outfit.</h3>
 <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;max-width:760px;margin:0 auto 28px">
 <figure style="margin:0"><img src="../assets/model-before.webp" alt="Maroon kurti set flat on a bed, phone photo" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;border:1px solid var(--border)"><figcaption class="hint" style="text-align:center"><strong>Before.</strong> Your phone photo.</figcaption></figure>
 <div style="font-size:34px;font-weight:800;color:var(--amber)">&#8594;</div>
 <figure style="margin:0"><img src="../assets/model-after.webp" alt="Same maroon kurti set worn by a model" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;border:2px solid var(--amber)"><figcaption class="hint" style="text-align:center"><strong>After.</strong> Model photo we return in 24 hours.</figcaption></figure>
 </div>
-<p class="lead"><strong>Make yours live:</strong> 1. Upload your garment photo. 2. Pick a model. 3. Tap Generate, model photo in about 30 seconds. Free, no signup. Want it human checked with reel and catalog? First design free on Instagram.</p>
+<p class="lead"><strong>Try it yourself, one flow:</strong> Step 1 upload your garment photo, we detect what it is. Step 2 choose size S, M or L and model. Step 3 tap Generate, model photo here in about 30 seconds. Free, no signup.</p>
 <div class="tool-grid">
-<section class="panel"><h2>Generate model photo</h2>
+<section class="panel"><h2>Step 1. Upload garment</h2>
 <div class="field"><label for="photo">Garment photo</label><input type="file" id="photo" accept="image/*"></div>
 <div class="field"><label for="title">Design name</label><input type="text" id="title" value="Emerald festive lehenga"></div>
 <div class="field"><label for="price">Price</label><input type="text" id="price" value="$120"></div>
-<div class="field"><label for="sizes">Sizes</label><input type="text" id="sizes" value="S M L"></div>
-<div class="field"><label>Pick a model</label><div style="display:flex;gap:12px">
-<label style="flex:1;text-align:center;cursor:pointer"><input type="radio" name="model" value="../assets/model-preset-woman.jpg" checked> Woman<br><img src="../assets/model-preset-woman.jpg" alt="Woman model" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;border:1px solid var(--border)"></label>
-<label style="flex:1;text-align:center;cursor:pointer"><input type="radio" name="model" value="../assets/model-preset-man.jpg"> Man<br><img src="../assets/model-preset-man.jpg" alt="Man model" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;border:1px solid var(--border)"></label></div></div>
+<div class="field"><label for="gtype">Detected garment</label><select id="gtype"><option value="">Upload a photo, detecting...</option><option>Shirt</option><option>T-shirt</option><option>Dress</option><option>Saree</option><option>Kurti</option><option>Hoodie</option><option>Jacket</option><option>Pants</option><option>Skirt</option><option>Shoes</option><option>Bag</option></select><p class="hint" id="detectStatus">Detection runs in your browser. Wrong guess? Pick the right one.</p></div>
+<div class="field"><label>Step 2. Choose size</label><div style="display:flex;gap:10px" id="sizeRow">
+<button type="button" class="tab sizeBtn" data-size="S">S small</button><button type="button" class="tab sizeBtn on" data-size="M">M medium</button><button type="button" class="tab sizeBtn" data-size="L">L large</button></div></div>
+<input type="hidden" id="sizes" value="M">
+<div class="field"><label>Choose model</label><div style="display:flex;gap:10px;margin-bottom:12px" id="genderRow">
+<button type="button" class="tab genderBtn on" data-gender="woman">Woman</button><button type="button" class="tab genderBtn" data-gender="man">Man</button></div>
+<img id="modelPreview" src="../assets/model-woman-m.jpg" alt="Chosen model" style="width:100%;max-width:300px;aspect-ratio:9/16;object-fit:cover;border-radius:14px;border:2px solid var(--amber);display:block;margin:0 auto">
+<p class="hint" id="modelLabel" style="text-align:center">Woman, size M model</p></div>
 <div class="btn-row"><button class="btn btn-amber" id="generate">Generate model photo</button></div>
-<p class="status" id="status2">Upload a garment photo, pick a model, tap Generate. About 30 seconds.</p>
+<p class="status" id="status2">Step 3. Tap Generate. Model photo appears here in about 30 seconds.</p>
 <div id="genResult" hidden><img id="genImg" alt="Your garment on a model" style="width:100%;border-radius:16px;border:2px solid var(--amber)"><div class="btn-row" style="margin-top:10px"><a class="btn btn-amber btn-small" id="genDownload" download="lampbyte-model-photo.png">Download model photo</a><a class="btn btn-ghost btn-small" href="https://www.instagram.com/lampbytehq">Get human checked version free</a></div></div></section>
 <section class="panel alt-panel"><h2>Ready to post</h2>
 <div class="summary-box" id="caption"></div>
@@ -126,7 +128,7 @@ Maryam order: kids shoes size 32, $18, Islamabad F-10, not paid yet</textarea><p
 // tabs
 const tabO=document.getElementById('tabOrders'),tabP=document.getElementById('tabPhotos'),panO=document.getElementById('panelOrders'),panP=document.getElementById('panelPhotos');
 function show(orders){panO.hidden=!orders;panP.hidden=orders;tabO.classList.toggle('on',orders);tabP.classList.toggle('on',!orders);}
-tabO.onclick=()=>show(true);tabP.onclick=()=>show(false);
+tabO.onclick=()=>show(true);tabP.onclick=()=>show(false);if(new URLSearchParams(location.search).get('tab')==='photos')show(false);
 // orders
 const inp=document.getElementById('inp'),out=document.getElementById('out'),summary=document.getElementById('summary'),statusEl=document.getElementById('status');
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -136,7 +138,7 @@ function parse(l){
  const paid=/not paid|unpaid|pending/i.test(l)?'Unpaid':(/cash on delivery|cod/i.test(l)?'Cash on delivery':(/\bpaid\b/i.test(l)?'Paid':'Unpaid'));
  const status=/delivered/i.test(l)?'Delivered':'To deliver';
  const parts=l.split(',').map(s=>s.trim());
- const addr=parts.find(p=>/address|deliver|phase|street|road|block|sector|dha|clifton|gulberg|islamabad|karachi|lahore|f-\d/i.test(p))||'';
+ const addr=parts.find(p=>/address|deliver|street|road|avenue|lane|drive|oak|pine|maple|elm/i.test(p))||'';
  let item=l.replace(new RegExp('^'+name+'\s*[:]?\s*','i'),'').replace(/\bwants?\b|\border:?\b/i,'').trim();
  item=item.split(',')[0].replace(price,'').replace(/^[:\s]+/,'').trim()||item;
  return {name,item,addr:addr.replace(/^(address|deliver to|deliver)\s*/i,''),price,paid,status};
@@ -172,7 +174,7 @@ document.getElementById('copyCaption').onclick=async()=>{await navigator.clipboa
 document.getElementById('download').onclick=()=>{
  const c=document.createElement('canvas');c.width=900;c.height=1200;const x=c.getContext('2d');
  x.fillStyle='#fff8ea';x.fillRect(0,0,900,1200);
- if(photoImg&&photoImg.complete&&photoImg.naturalWidth){x.drawImage(photoImg,0,0,900,900);}
+ const gen=document.getElementById('genImg');if(gen&&gen.src&&gen.complete&&gen.naturalWidth&&!document.getElementById('genResult').hidden){try{x.drawImage(gen,0,0,900,900);}catch(e){if(photoImg)x.drawImage(photoImg,0,0,900,900);}}else if(photoImg&&photoImg.complete&&photoImg.naturalWidth){x.drawImage(photoImg,0,0,900,900);}
  else{x.fillStyle='#0f766e';x.fillRect(250,80,400,760);x.fillStyle='#f5b942';x.beginPath();x.arc(450,220,70,0,7);x.fill();x.fillStyle='#134e4a';x.beginPath();x.moveTo(250,840);x.lineTo(450,340);x.lineTo(650,840);x.fill();}
  x.fillStyle='#1a1a1a';x.fillRect(0,900,900,300);
  x.fillStyle='#ffffff';x.font='bold 54px sans-serif';x.fillText(titleEl.value||'Your design',50,990,800);
@@ -181,6 +183,50 @@ document.getElementById('download').onclick=()=>{
  const a=document.createElement('a');a.download='lampbyte-catalog-card.png';a.href=c.toDataURL('image/png');a.click();
  status2.textContent='Catalog card downloaded.';
 };
+
+// connected flow state: detected type + size + model
+let chosenSize='M', chosenGender='woman';
+const gtypeEl=document.getElementById('gtype'), detectStatus=document.getElementById('detectStatus');
+function modelPath(){return '../assets/model-'+chosenGender+'-'+chosenSize.toLowerCase()+'.jpg';}
+function updateModel(){
+ document.getElementById('modelPreview').src=modelPath();
+ document.getElementById('modelLabel').textContent=(chosenGender==='woman'?'Woman':'Man')+', size '+chosenSize+' model';
+ document.getElementById('sizes').value=chosenSize;
+ if(gtypeEl.value) titleEl.value=gtypeEl.value+' size '+chosenSize;
+ renderPhotos();
+}
+document.querySelectorAll('.sizeBtn').forEach(b=>b.onclick=()=>{chosenSize=b.dataset.size;document.querySelectorAll('.sizeBtn').forEach(x=>x.classList.toggle('on',x===b));updateModel();});
+document.querySelectorAll('.genderBtn').forEach(b=>b.onclick=()=>{chosenGender=b.dataset.gender;document.querySelectorAll('.genderBtn').forEach(x=>x.classList.toggle('on',x===b));updateModel();});
+gtypeEl.addEventListener('change',updateModel);
+const TYPE_LABELS=['Shirt','T-shirt','Dress','Saree','Kurti','Hoodie','Jacket','Pants','Skirt','Shoes','Bag'];
+let detectorPromise=null;
+async function detectGarment(file){
+ // filename hint first, instant
+ const fn=file.name.toLowerCase();
+ const hint=TYPE_LABELS.find(t=>fn.includes(t.toLowerCase().replace('-',''))||fn.includes(t.toLowerCase()));
+ if(hint){gtypeEl.value=hint;detectStatus.textContent='Detected: '+hint+'. Wrong? Pick the right one.';updateModel();}
+ try{
+  detectStatus.textContent='Detecting garment type in your browser...';
+  if(!detectorPromise){
+   detectorPromise=(async()=>{
+    const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2');
+    env.allowLocalModels=false;
+    return pipeline('zero-shot-image-classification','Xenova/clip-vit-base-patch32');
+   })();
+  }
+  const clf=await detectorPromise;
+  const url=URL.createObjectURL(file);
+  const out=await clf(url,TYPE_LABELS.map(t=>'a '+t.toLowerCase()));
+  URL.revokeObjectURL(url);
+  const top=out[0], label=TYPE_LABELS.find(t=>('a '+t.toLowerCase())===top.label)||'Shirt';
+  gtypeEl.value=label;
+  detectStatus.textContent='Detected: '+label+' ('+Math.round(top.score*100)+'% sure). Wrong? Pick the right one.';
+  updateModel();
+ }catch(e){
+  if(!hint)detectStatus.textContent='Could not auto-detect. Pick garment type above.';
+ }
+}
+document.getElementById('photo').addEventListener('change',e=>{const f=e.target.files[0];if(f)detectGarment(f);});
 // live virtual try-on, free Hugging Face Spaces, no key. Quota is per visitor, rotate spaces, DM fallback.
 const SPACES=['https://nymbo-virtual-try-on.hf.space','https://yisol-idm-vton.hf.space'];
 let garmentFile=null;
@@ -223,11 +269,11 @@ document.getElementById('generate').onclick=async()=>{
  btn.disabled=true;btn.textContent='Generating...';
  status2.textContent='Uploading photo.';
  try{
-  const modelUrl=document.querySelector('input[name=model]:checked').value;
+  const modelUrl=modelPath();
   const personBlob=await (await fetch(modelUrl)).blob();
   let lastErr=null,url=null;
   for(const base of SPACES){
-   try{url=await tryOn(base,personBlob,garmentFile,titleEl.value||'garment');break;}
+   try{url=await tryOn(base,personBlob,garmentFile,(gtypeEl.value||'garment')+', size '+chosenSize+', '+(titleEl.value||''));break;}
    catch(e){lastErr=e;status2.textContent='First server busy, trying another.';}
   }
   if(!url)throw lastErr||new Error('failed');
