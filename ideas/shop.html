@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LampByte Shop | LampByte</title><meta name="description" content="One product for Instagram and WhatsApp sellers. Orders sorted daily, model photos and catalog ready to post. First week and first design free.">
+<link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../tools.css"><style>
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0}
+.step{background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.step b{color:var(--amber);font-size:1.4rem;display:block}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.05em}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--amber-soft);font-size:.85rem;font-weight:650}
+.cards8{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin:22px 0}
+.btn-big{display:inline-block;padding:16px 28px;border-radius:12px;font-size:1.08rem;font-weight:750;text-decoration:none}
+.btn-main{background:var(--amber);color:#1a1a1a}
+.btn-second{border:2px solid var(--amber);color:inherit;background:#fff}
+.access{font-weight:700}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0}
+.compare div{border:1px solid var(--border);border-radius:var(--radius);padding:20px;background:var(--bg-alt)}
+.compare .win{border:2px solid var(--amber);background:#fff8ea}
+.compare ul{margin:8px 0 0;padding-left:20px}
+.faq details{border-bottom:1px solid var(--border);padding:14px 0}
+.faq summary{font-weight:750;cursor:pointer}
+.frames{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0}
+.frame{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:#fff8ea;text-align:center}
+.frame .view{height:230px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#fff3d6,#fff)}
+.frame img{width:100%;height:100%;object-fit:cover}
+.frame svg{height:200px}
+.frame h3{margin:10px 0 2px}.frame p{color:var(--muted);margin:0 10px 12px}
+.reel .view{height:290px}.catalog-card{background:#1a1a1a;color:#fff;padding:12px}
+.catalog-card strong{display:block;font-size:1.05rem}.catalog-card span{color:#f5b942;font-weight:800}
+.summary-box{white-space:pre-wrap;background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-top:16px}
+@media(max-width:880px){.steps,.cards8,.compare,.frames{grid-template-columns:1fr}.btn-big{width:100%;text-align:center;box-sizing:border-box}}
+
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.tab{padding:12px 22px;border-radius:999px;border:2px solid var(--amber);background:#fff;font-weight:750;cursor:pointer;font-size:1rem}
+.tab.on{background:var(--amber);color:#1a1a1a}
+.price-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}
+.price-card{border:1px solid var(--border);border-radius:var(--radius);padding:24px;background:var(--bg-alt)}
+.price-card.win{border:2px solid var(--amber);background:#fff8ea}
+.price-card .amt{font-size:2rem;font-weight:850}
+.price-card ul{padding-left:20px}
+.parts{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0}
+@media(max-width:880px){.price-cards{grid-template-columns:1fr}}
+</style></head><body>
+<header class="site-header"><div class="wrap nav"><a class="brand" href="../index.html"><img src="../logo-mark.png" alt="" width="34" height="34"> Lamp<span class="byte">Byte</span></a>
+<nav class="nav-links"><a href="shop.html">LampByte Shop</a><a href="../products.html">Products</a><a href="../pricing.html">Pricing</a><a class="nav-cta" href="https://www.instagram.com/lampbytehq">Message us</a></nav></div></header>
+<main class="wrap tool-shell">
+<div class="tool-head"><p class="eyebrow">LampByte Shop</p><h1>Send what you already have. We handle the selling work.</h1>
+<p class="lead">One product for Instagram and WhatsApp sellers and boutiques. Orders, photos and catalog, done for you in your DMs.</p>
+<div class="steps">
+<div class="step"><b>Orders</b><p>Forward DM screenshots. One clean daily list back: name, item, address, paid or unpaid, delivered.</p></div>
+<div class="step"><b>Photos</b><p>Send a garment photo. Model photos, reel and catalog back in 24 hours, human checked.</p></div>
+<div class="step"><b>Catalog</b><p>Catalog card and caption ready to forward and post. No prompt to write.</p></div></div>
+<div class="price-line"><span><strong>First week and first design free.</strong></span><span>Starter pricing while we build our portfolio</span></div>
+<div class="cta-row"><a class="btn-big btn-main" href="https://www.instagram.com/lampbytehq">Message us on Instagram</a><a class="btn-big btn-second" href="#try">Try it</a></div>
+<p class="access">No signup. No app download. No prompt to write. Just send what you already have.</p></div>
+
+<h2 id="try">Try it</h2><p class="lead">Pick a tab. Input on the left, result on the right. Change the input, result updates itself.</p>
+<div class="tabs"><button class="tab on" id="tabOrders">Orders</button><button class="tab" id="tabPhotos">Photos and catalog</button></div>
+
+<div id="panelOrders"><div class="tool-grid">
+<section class="panel"><h2>Today's messy chats</h2><div class="field"><label for="inp">Paste your order chats, messy is fine</label>
+<textarea id="inp" class="tall">Ayesha: blue kurti size M, $25, DHA phase 5, paid easypaisa
+Fatima wants 2 lipsticks $12, address Gulberg Lahore, cash on delivery
+Zainab: black abaya L, $40, deliver Karachi Clifton, paid, delivered yesterday
+Maryam order: kids shoes size 32, $18, Islamabad F-10, not paid yet</textarea><p class="hint">Edit the paste. Runs in your browser, nothing uploaded.</p></div>
+<div class="btn-row"><button class="btn btn-amber" id="go">Make my order list</button></div>
+<p class="status" id="status"></p></section>
+<section class="panel alt-panel"><h2>Your clean order list</h2><div id="out"></div>
+<div class="summary-box" id="summary"></div>
+<div class="btn-row"><button class="btn btn-ghost btn-small" id="copy">Copy daily summary</button></div></section>
+</div></div>
+
+<div id="panelPhotos" hidden>
+<p class="lead">Upload one garment photo. It stays in your browser, nothing is uploaded to us here.</p>
+<div class="tool-grid">
+<section class="panel"><h2>Your design</h2>
+<div class="field"><label for="photo">Garment photo</label><input type="file" id="photo" accept="image/*"></div>
+<div class="field"><label for="title">Design name</label><input type="text" id="title" value="Emerald festive lehenga"></div>
+<div class="field"><label for="price">Price</label><input type="text" id="price" value="$120"></div>
+<div class="field"><label for="sizes">Sizes</label><input type="text" id="sizes" value="S M L"></div>
+<p class="status" id="status2">Showing with our garment illustration. Add your photo to see your design in the frames.</p></section>
+<section class="panel alt-panel"><h2>Ready to post</h2>
+<div class="summary-box" id="caption"></div>
+<div class="btn-row"><button class="btn btn-amber btn-small" id="copyCaption">Copy caption</button><button class="btn btn-ghost btn-small" id="download">Download catalog card</button></div>
+</section></div>
+<div class="frames">
+<div class="frame"><div class="view" data-view><svg viewBox="0 0 200 240" role="img" aria-label="Garment illustration"><rect x="55" y="20" width="90" height="200" rx="16" fill="#0f766e"/><circle cx="100" cy="52" r="18" fill="#f5b942"/><path d="M55 220 L100 80 L145 220 Z" fill="#134e4a"/><path d="M70 120 Q100 140 130 120" stroke="#f5b942" stroke-width="5" fill="none"/><path d="M65 165 Q100 185 135 165" stroke="#f5b942" stroke-width="5" fill="none"/></svg></div><h3>On-model look</h3><p>Your garment on a model, festive backdrop.</p></div>
+<div class="frame reel"><div class="view" data-view><svg viewBox="0 0 200 240" role="img" aria-label="Garment illustration"><rect x="55" y="20" width="90" height="200" rx="16" fill="#0f766e"/><circle cx="100" cy="52" r="18" fill="#f5b942"/><path d="M55 220 L100 80 L145 220 Z" fill="#134e4a"/><path d="M70 120 Q100 140 130 120" stroke="#f5b942" stroke-width="5" fill="none"/><path d="M65 165 Q100 185 135 165" stroke="#f5b942" stroke-width="5" fill="none"/></svg></div><h3>Reel cover</h3><p>Vertical cover for your short reel.</p></div>
+<div class="frame"><div class="view" data-view><svg viewBox="0 0 200 240" role="img" aria-label="Garment illustration"><rect x="55" y="20" width="90" height="200" rx="16" fill="#0f766e"/><circle cx="100" cy="52" r="18" fill="#f5b942"/><path d="M55 220 L100 80 L145 220 Z" fill="#134e4a"/><path d="M70 120 Q100 140 130 120" stroke="#f5b942" stroke-width="5" fill="none"/><path d="M65 165 Q100 185 135 165" stroke="#f5b942" stroke-width="5" fill="none"/></svg></div><div class="catalog-card"><strong id="cardTitle">Emerald festive lehenga</strong><span id="cardPrice">$120</span><div id="cardSizes">Sizes S M L. DM to order.</div></div><h3>Catalog card</h3><p>Ready to forward on WhatsApp.</p></div>
+</div></div>
+
+<h2>Simple pricing</h2>
+<div class="price-cards">
+<div class="price-card"><h3>Shop</h3><div class="amt">$9/month</div><ul><li>Daily order list, paid and delivered tracked</li><li>Catalog cards and captions ready to post</li><li>First week free</li><li>Cancel anytime</li></ul></div>
+<div class="price-card win"><h3>Shop + Photos</h3><div class="amt">$19 first month</div><ul><li>Everything in Shop</li><li>Model photos for 10 designs included</li><li>First design free before you pay</li><li>More designs $19 for 10 after</li></ul></div>
+</div>
+<p class="lead">Starter pricing while we build our portfolio. Shown working before you pay, easy no if not useful.</p>
+
+<section class="compare"><div><h2>The ChatGPT way</h2><ul><li>Copy every chat, write prompts, fix outputs</li><li>Repeat for every order and every design</li><li>Resize, caption and list it all yourself</li><li>Hours gone before you sell</li></ul></div>
+<div class="win"><h2>The LampByte Shop way</h2><ul><li>Send screenshots and photos you already have</li><li>Done for you, human checked</li><li>Order list daily, photos back in 24 hours</li><li>First week and first design free</li></ul></div></section>
+
+<section class="faq"><h2>Questions</h2>
+<details><summary>How do I start?</summary><p>Message us on Instagram. Forward a few order screenshots or one garment photo. No signup, no app download, no prompt to write.</p></details>
+<details><summary>How do I pay later?</summary><p>First week and first design are free. Then $9/month for orders and catalog, or $19 first month with model photos for 10 designs. Cancel anytime.</p></details>
+<details><summary>How long does it take?</summary><p>Order list same day, then daily. Model photos, reel and catalog within 24 hours.</p></details>
+<details><summary>What if I do not like it?</summary><p>Judge the free week and free first design on your real shop before paying anything. Easy no, no lock in.</p></details></section>
+<div class="parts"><span>Parts inside:</span><a href="order-book.html">Order Book</a><a href="model-shoot.html">Model Shoot</a></div>
+<div class="cta-row"><a class="btn-big btn-main" href="https://www.instagram.com/lampbytehq">Message us on Instagram</a><a class="btn-big btn-second" href="#try">Try it</a></div>
+<p class="access">No signup. No app download. No prompt to write. Just send what you already have.</p>
+</main><footer><div class="wrap footer-bottom"><span>LampByte Shop. Send what you already have.</span><span><a href="index.html">All products</a></span></div></footer>
+<script>
+// tabs
+const tabO=document.getElementById('tabOrders'),tabP=document.getElementById('tabPhotos'),panO=document.getElementById('panelOrders'),panP=document.getElementById('panelPhotos');
+function show(orders){panO.hidden=!orders;panP.hidden=orders;tabO.classList.toggle('on',orders);tabP.classList.toggle('on',!orders);}
+tabO.onclick=()=>show(true);tabP.onclick=()=>show(false);
+// orders
+const inp=document.getElementById('inp'),out=document.getElementById('out'),summary=document.getElementById('summary'),statusEl=document.getElementById('status');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function parse(l){
+ const name=(l.match(/^([A-Za-z]+)/)||[])[1]||'Customer';
+ const price=(l.match(/[$£€]\s?[\d,]+(?:\.\d+)?|\b\d[\d,]*\s?(?:rs|pkr|naira|shillings?)\b/i)||[''])[0];
+ const paid=/not paid|unpaid|pending/i.test(l)?'Unpaid':(/cash on delivery|cod/i.test(l)?'Cash on delivery':(/\bpaid\b/i.test(l)?'Paid':'Unpaid'));
+ const status=/delivered/i.test(l)?'Delivered':'To deliver';
+ const parts=l.split(',').map(s=>s.trim());
+ const addr=parts.find(p=>/address|deliver|phase|street|road|block|sector|dha|clifton|gulberg|islamabad|karachi|lahore|f-\d/i.test(p))||'';
+ let item=l.replace(new RegExp('^'+name+'\s*[:]?\s*','i'),'').replace(/\bwants?\b|\border:?\b/i,'').trim();
+ item=item.split(',')[0].replace(price,'').replace(/^[:\s]+/,'').trim()||item;
+ return {name,item,addr:addr.replace(/^(address|deliver to|deliver)\s*/i,''),price,paid,status};
+}
+function renderOrders(){
+ const rows=inp.value.split(/\n+/).map(s=>s.trim()).filter(Boolean).map(parse);
+ out.innerHTML='<table><tr><th>Name</th><th>Item</th><th>Address</th><th>Price</th><th>Payment</th><th>Status</th></tr>'+rows.map(r=>`<tr><td><strong>${esc(r.name)}</strong></td><td>${esc(r.item)}</td><td>${esc(r.addr||'-')}</td><td>${esc(r.price||'-')}</td><td><span class="pill">${r.paid}</span></td><td>${r.status}</td></tr>`).join('')+'</table>';
+ const unpaid=rows.filter(r=>r.paid==='Unpaid').length, todo=rows.filter(r=>r.status==='To deliver').length;
+ summary.textContent='Daily order list\n'+rows.map((r,i)=>`${i+1}. ${r.name} - ${r.item}${r.price?' - '+r.price:''} - ${r.paid} - ${r.status}${r.addr?' - '+r.addr:''}`).join('\n')+`\n\n${rows.length} orders, ${todo} to deliver, ${unpaid} unpaid.`;
+}
+function runOrders(){renderOrders();statusEl.textContent='Order list updated.';}
+document.getElementById('go').onclick=runOrders;
+let t;inp.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(runOrders,400);});
+document.getElementById('copy').onclick=async()=>{await navigator.clipboard.writeText(summary.textContent);statusEl.textContent='Daily summary copied.';};
+renderOrders();
+// photos
+const titleEl=document.getElementById('title'),priceEl=document.getElementById('price'),sizesEl=document.getElementById('sizes'),caption=document.getElementById('caption'),status2=document.getElementById('status2');
+let photoImg=null;
+function renderPhotos(){
+ document.getElementById('cardTitle').textContent=titleEl.value||'Your design';
+ document.getElementById('cardPrice').textContent=priceEl.value||'';
+ document.getElementById('cardSizes').textContent='Sizes '+(sizesEl.value||'')+'. DM to order.';
+ caption.textContent=(titleEl.value||'New design')+' is here.\n'+(priceEl.value?'Price '+priceEl.value+'. ':'')+'Sizes '+(sizesEl.value||'')+'.\nDM to order, shipping worldwide.\n#festivewear #modestfashion #saree #lehenga #boutique #dmtoorder';
+}
+[titleEl,priceEl,sizesEl].forEach(el=>el.addEventListener('input',renderPhotos));
+document.getElementById('photo').addEventListener('change',e=>{
+ const f=e.target.files[0];if(!f)return;
+ const url=URL.createObjectURL(f);photoImg=new Image();photoImg.src=url;
+ document.querySelectorAll('[data-view]').forEach(v=>{v.innerHTML='<img alt="Your garment photo">';v.querySelector('img').src=url;});
+ status2.textContent='Your photo is in all three frames. Send it to us on Instagram for the free first design.';
+});
+document.getElementById('copyCaption').onclick=async()=>{await navigator.clipboard.writeText(caption.textContent);status2.textContent='Caption copied.';};
+document.getElementById('download').onclick=()=>{
+ const c=document.createElement('canvas');c.width=900;c.height=1200;const x=c.getContext('2d');
+ x.fillStyle='#fff8ea';x.fillRect(0,0,900,1200);
+ if(photoImg&&photoImg.complete&&photoImg.naturalWidth){x.drawImage(photoImg,0,0,900,900);}
+ else{x.fillStyle='#0f766e';x.fillRect(250,80,400,760);x.fillStyle='#f5b942';x.beginPath();x.arc(450,220,70,0,7);x.fill();x.fillStyle='#134e4a';x.beginPath();x.moveTo(250,840);x.lineTo(450,340);x.lineTo(650,840);x.fill();}
+ x.fillStyle='#1a1a1a';x.fillRect(0,900,900,300);
+ x.fillStyle='#ffffff';x.font='bold 54px sans-serif';x.fillText(titleEl.value||'Your design',50,990,800);
+ x.fillStyle='#f5b942';x.font='bold 64px sans-serif';x.fillText(priceEl.value||'',50,1075,800);
+ x.fillStyle='#ffffff';x.font='40px sans-serif';x.fillText('Sizes '+(sizesEl.value||'')+'. DM to order.',50,1145,800);
+ const a=document.createElement('a');a.download='lampbyte-catalog-card.png';a.href=c.toDataURL('image/png');a.click();
+ status2.textContent='Catalog card downloaded.';
+};
+renderPhotos();
+</script></body></html>
