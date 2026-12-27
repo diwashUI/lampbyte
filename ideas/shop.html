@@ -29,7 +29,7 @@ th{color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.
 .reel .view{height:290px}.catalog-card{background:#1a1a1a;color:#fff;padding:12px}
 .catalog-card strong{display:block;font-size:1.05rem}.catalog-card span{color:#f5b942;font-weight:800}
 .summary-box{white-space:pre-wrap;background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-top:16px}
-@media(max-width:880px){.steps,.cards8,.compare,.frames{grid-template-columns:1fr}.btn-big{width:100%;text-align:center;box-sizing:border-box}}
+@media(max-width:880px){.steps,.cards8,.compare{grid-template-columns:1fr}.btn-big{width:100%;text-align:center;box-sizing:border-box}}
 
 .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
 .tab{padding:12px 22px;border-radius:999px;border:2px solid var(--amber);background:#fff;font-weight:750;cursor:pointer;font-size:1rem}
@@ -91,20 +91,20 @@ Noah wants black hoodie M $35, address 9 Hill Street, Boston, cash on delivery</
 <input type="hidden" id="sizes" value="M">
 <div class="field"><label>Choose model</label><div style="display:flex;gap:10px;margin-bottom:12px" id="genderRow">
 <button type="button" class="tab genderBtn on" data-gender="woman">Woman</button><button type="button" class="tab genderBtn" data-gender="man">Man</button></div>
-<img id="modelPreview" src="../assets/model-woman-m.jpg" alt="Chosen model" style="width:100%;max-width:300px;aspect-ratio:9/16;object-fit:cover;border-radius:14px;border:2px solid var(--amber);display:block;margin:0 auto">
+<img id="modelPreview" src="../assets/model-woman-m.jpg" alt="Chosen model" style="width:100%;max-width:160px;aspect-ratio:9/16;object-fit:cover;border-radius:14px;border:2px solid var(--amber);display:block;margin:0 auto">
 <p class="hint" id="modelLabel" style="text-align:center">Woman, size M model</p></div>
 <div class="btn-row"><button class="btn btn-amber" id="generate">Generate model photo</button></div>
 <p class="status" id="status2">Step 3. Tap Generate. Model photo appears here in about 30 seconds.</p>
-<div id="genResult" hidden><img id="genImg" alt="Your garment on a model" style="width:100%;border-radius:16px;border:2px solid var(--amber)"><div class="btn-row" style="margin-top:10px"><a class="btn btn-amber btn-small" id="genDownload" download="lampbyte-model-photo.png">Download model photo</a><a class="btn btn-ghost btn-small" href="https://www.instagram.com/lampbytehq">Get human checked version free</a></div></div></section>
-<section class="panel alt-panel"><h2>Ready to post</h2>
+</section>
+<section class="panel alt-panel"><h2>Your model photo</h2>
+<div id="genPlaceholder" style="border:2px dashed var(--border);border-radius:16px;padding:48px 20px;text-align:center;color:var(--muted)">Your model photo will appear here</div>
+<div id="genResult" hidden><img id="genImg" alt="Your garment on a model" style="width:100%;border-radius:16px;border:2px solid var(--amber)"><div class="btn-row" style="margin-top:10px"><a class="btn btn-amber btn-small" id="genDownload" download="lampbyte-model-photo.png">Download model photo</a><a class="btn btn-ghost btn-small" href="https://www.instagram.com/lampbytehq">Get human checked version free</a></div></div>
+<div id="catalogWrap" hidden style="margin-top:22px"><h3>Catalog card</h3><div style="border:1px solid var(--border);border-radius:16px;overflow:hidden;max-width:340px"><img id="cardImg" alt="Catalog card model photo" style="width:100%;display:block"><div class="catalog-card"><strong id="cardTitle">Your design</strong><span id="cardPrice">$120</span><div id="cardSizes">Sizes M. DM to order.</div></div></div></div>
+<h3 style="margin-top:22px">Caption</h3>
 <div class="summary-box" id="caption"></div>
 <div class="btn-row"><button class="btn btn-amber btn-small" id="copyCaption">Copy caption</button><button class="btn btn-ghost btn-small" id="download">Download catalog card</button></div>
 </section></div>
-<div class="frames">
-<div class="frame"><div class="view" data-view><svg viewBox="0 0 200 240" role="img" aria-label="Garment illustration"><rect x="55" y="20" width="90" height="200" rx="16" fill="#0f766e"/><circle cx="100" cy="52" r="18" fill="#f5b942"/><path d="M55 220 L100 80 L145 220 Z" fill="#134e4a"/><path d="M70 120 Q100 140 130 120" stroke="#f5b942" stroke-width="5" fill="none"/><path d="M65 165 Q100 185 135 165" stroke="#f5b942" stroke-width="5" fill="none"/></svg></div><h3>Your photo</h3><p>Your uploaded garment photo.</p></div>
-<div class="frame reel"><div class="view" data-view><svg viewBox="0 0 200 240" role="img" aria-label="Garment illustration"><rect x="55" y="20" width="90" height="200" rx="16" fill="#0f766e"/><circle cx="100" cy="52" r="18" fill="#f5b942"/><path d="M55 220 L100 80 L145 220 Z" fill="#134e4a"/><path d="M70 120 Q100 140 130 120" stroke="#f5b942" stroke-width="5" fill="none"/><path d="M65 165 Q100 185 135 165" stroke="#f5b942" stroke-width="5" fill="none"/></svg></div><h3>Reel cover</h3><p>Preview frame. Final reel uses your model photo.</p></div>
-<div class="frame"><div class="view" data-view><svg viewBox="0 0 200 240" role="img" aria-label="Garment illustration"><rect x="55" y="20" width="90" height="200" rx="16" fill="#0f766e"/><circle cx="100" cy="52" r="18" fill="#f5b942"/><path d="M55 220 L100 80 L145 220 Z" fill="#134e4a"/><path d="M70 120 Q100 140 130 120" stroke="#f5b942" stroke-width="5" fill="none"/><path d="M65 165 Q100 185 135 165" stroke="#f5b942" stroke-width="5" fill="none"/></svg></div><div class="catalog-card"><strong id="cardTitle">Emerald festive lehenga</strong><span id="cardPrice">$120</span><div id="cardSizes">Sizes S M L. DM to order.</div></div><h3>Catalog card</h3><p>Ready to forward on WhatsApp.</p></div>
-</div></div>
+</div>
 
 <h2>Simple pricing</h2>
 <div class="price-cards">
@@ -167,7 +167,6 @@ function renderPhotos(){
 document.getElementById('photo').addEventListener('change',e=>{
  const f=e.target.files[0];if(!f)return;
  const url=URL.createObjectURL(f);photoImg=new Image();photoImg.src=url;
- document.querySelectorAll('[data-view]').forEach(v=>{v.innerHTML='<img alt="Your garment photo">';v.querySelector('img').src=url;});
  status2.textContent='Photo ready. Pick a model and tap Generate.';
 });
 document.getElementById('copyCaption').onclick=async()=>{await navigator.clipboard.writeText(caption.textContent);status2.textContent='Caption copied.';};
@@ -279,7 +278,7 @@ document.getElementById('generate').onclick=async()=>{
   if(!url)throw lastErr||new Error('failed');
   const img=document.getElementById('genImg');img.src=url;
   document.getElementById('genDownload').href=url;
-  document.getElementById('genResult').hidden=false;
+  document.getElementById('genPlaceholder').hidden=true;document.getElementById('genResult').hidden=false;document.getElementById('cardImg').src=url;document.getElementById('catalogWrap').hidden=false;
   status2.textContent='Done. Download it, or message us for human checked photo, reel and catalog. First design free.';
  }catch(e){
   status2.innerHTML='Free servers are busy right now. Send your photo to us on <a href="https://www.instagram.com/lampbytehq">Instagram @lampbytehq</a> and we return the model photo free, human checked.';
