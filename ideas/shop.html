@@ -28,6 +28,23 @@ th{color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.
 .frame h3{margin:10px 0 2px}.frame p{color:var(--muted);margin:0 10px 12px}
 .reel .view{height:290px}.catalog-card{background:#1a1a1a;color:#fff;padding:12px}
 .catalog-card strong{display:block;font-size:1.05rem}.catalog-card span{color:#f5b942;font-weight:800}
+
+.orders-grid{grid-template-columns:1fr}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.table-wrap table{min-width:600px;table-layout:fixed}
+.cell-edit{width:100%;min-width:0;box-sizing:border-box;border:1px solid transparent;background:transparent;padding:8px 7px;border-radius:8px;font:inherit;color:inherit}
+.cell-edit:hover{border-color:var(--border);background:#fff}
+.cell-edit:focus{border-color:var(--amber);background:#fff;outline:2px solid var(--amber-soft)}
+.cell-edit.name{font-weight:750}
+
+
+.chip-select{border:1px solid var(--border);background:var(--amber-soft);border-radius:999px;padding:8px 7px;font:inherit;font-size:.9rem;font-weight:650;width:100%}
+.chip-select:focus{border-color:var(--amber);outline:2px solid var(--amber-soft)}
+.del-btn{border:1px solid var(--border);background:#fff;border-radius:999px;width:34px;height:34px;font-size:1.05rem;line-height:1;cursor:pointer;color:var(--muted)}
+.del-btn:hover{border-color:#d66;color:#b33}
+.add-row{margin-top:12px}
+.fix-hint{font-weight:650}
+@media(max-width:880px){th,td{padding:8px 5px}.cell-edit,.chip-select{font-size:16px}}
 .summary-box{white-space:pre-wrap;background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-top:16px}
 @media(max-width:880px){.steps,.cards8,.compare{grid-template-columns:1fr}.btn-big{width:100%;text-align:center;box-sizing:border-box}}
 
@@ -54,20 +71,16 @@ th{color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.
 <div class="price-line"><span><strong>First week and first design free.</strong></span><span>Starter pricing while we build our portfolio</span></div>
 <p class="access">No signup. No app download. No prompt to write. Just send what you already have.</p></div>
 
-<h2 id="try">Try it</h2><p class="lead">Pick a tab. Input on the left, result on the right. Change the input, result updates itself.</p>
+<h2 id="try">Try it</h2><p class="lead">Pick a tab. Paste chats, clean list appears below. Tap any field to fix it.</p>
 <div class="tabs"><button class="tab on" id="tabOrders">Orders</button><button class="tab" id="tabPhotos">Photos and catalog</button></div>
 
-<div id="panelOrders"><div class="tool-grid">
+<div id="panelOrders"><div class="tool-grid orders-grid">
 <section class="panel"><h2>Today's messy chats</h2><div class="field"><label for="inp">Paste your order chats, messy is fine</label>
 <textarea id="inp" class="tall">Emma: blue kurti size M, $25, 120 Oak Street, Austin, paid
-Olivia wants 2 lipsticks $12, address 45 Pine Road, Denver, cash on delivery
-Sophia: black abaya L, $40, deliver 8 Maple Avenue, Seattle, paid, delivered yesterday
-Ava order: kids shoes size 32, $18, 300 Elm Street, Chicago, not paid yet
-Liam: white shirt size L, $30, 77 River Road, Miami, paid
-Noah wants black hoodie M $35, address 9 Hill Street, Boston, cash on delivery</textarea><p class="hint">Edit the paste. Runs in your browser, nothing uploaded.</p></div>
+Liam: white shirt size L, $30, 77 River Road, Miami, paid</textarea><p class="hint">List updates itself. Runs in your browser, nothing uploaded.</p></div>
 <div class="btn-row"><button class="btn btn-amber" id="go">Make my order list</button></div>
 <p class="status" id="status"></p></section>
-<section class="panel alt-panel"><h2>Your clean order list</h2><div id="out"></div>
+<section class="panel alt-panel"><h2>Your clean order list</h2><p class="hint fix-hint">Tap any field to fix it. Summary updates as you type.</p><div id="out"></div>
 <div class="summary-box" id="summary"></div>
 <div class="btn-row"><button class="btn btn-ghost btn-small" id="copy">Copy daily summary</button></div></section>
 </div></div>
@@ -229,15 +242,55 @@ function parse(l){
  return {name,item,addr,price,paid,status};
 }
 
-function renderOrders(){
- const rows=inp.value.split(/\n+/).map(s=>s.trim()).filter(Boolean).map(parse);
- out.innerHTML='<table><tr><th>Name</th><th>Item</th><th>Address</th><th>Price</th><th>Payment</th><th>Status</th></tr>'+rows.map(r=>`<tr><td><strong>${esc(r.name)}</strong></td><td>${esc(r.item)}</td><td>${esc(r.addr||'-')}</td><td>${esc(r.price||'-')}</td><td><span class="pill">${r.paid}</span></td><td>${r.status}</td></tr>`).join('')+'</table>';
- const unpaid=rows.filter(r=>r.paid==='Unpaid').length, todo=rows.filter(r=>r.status==='To deliver').length;
- summary.textContent='Daily order list\n'+rows.map((r,i)=>`${i+1}. ${r.name} - ${r.item}${r.price?' - '+r.price:''} - ${r.paid} - ${r.status}${r.addr?' - '+r.addr:''}`).join('\n')+`\n\n${rows.length} orders, ${todo} to deliver, ${unpaid} unpaid.`;
+let orderRows=[],editsDirty=false;
+function updateSummary(){
+ const rows=orderRows.filter(r=>r.name.trim()||r.item.trim());
+ const unpaid=rows.filter(r=>r.paid==='Unpaid').length,todo=rows.filter(r=>r.status==='To deliver').length;
+ summary.textContent='Daily order list\n'+rows.map((r,i)=>`${i+1}. ${r.name||'Customer'} - ${r.item||'Order'}${r.price?' - '+r.price:''} - ${r.paid} - ${r.status}${r.addr?' - '+r.addr:''}`).join('\n')+(rows.length?`\n\n${rows.length} orders, ${todo} to deliver, ${unpaid} unpaid.`:'\nNo orders yet.');
 }
-function runOrders(){renderOrders();statusEl.textContent='Order list updated.';}
+function renderTable(){
+ const payOpts=['Paid','Unpaid','Cash on delivery'],stOpts=['To deliver','Delivered'];
+ out.innerHTML='<div class="table-wrap"><table><colgroup><col style="width:11%"><col style="width:18%"><col style="width:24%"><col style="width:9%"><col style="width:17%"><col style="width:15%"><col style="width:6%"></colgroup><tr><th>Name</th><th>Item</th><th>Address</th><th>Price</th><th>Payment</th><th>Status</th><th></th></tr>'+orderRows.map((r,i)=>`<tr>
+ <td><input class="cell-edit name" data-i="${i}" data-k="name" value="${esc(r.name)}" placeholder="Name" aria-label="Name"></td>
+ <td><input class="cell-edit" data-i="${i}" data-k="item" value="${esc(r.item)}" placeholder="Item" aria-label="Item"></td>
+ <td><input class="cell-edit addr" data-i="${i}" data-k="addr" value="${esc(r.addr)}" placeholder="Add address" aria-label="Address"></td>
+ <td><input class="cell-edit price" data-i="${i}" data-k="price" value="${esc(r.price)}" placeholder="Price" inputmode="decimal" aria-label="Price"></td>
+ <td><select class="chip-select" data-i="${i}" data-k="paid" aria-label="Payment">${payOpts.map(o=>`<option${o===r.paid?' selected':''}>${o}</option>`).join('')}</select></td>
+ <td><select class="chip-select" data-i="${i}" data-k="status" aria-label="Status">${stOpts.map(o=>`<option${o===r.status?' selected':''}>${o}</option>`).join('')}</select></td>
+ <td><button type="button" class="del-btn" data-del="${i}" aria-label="Delete order" title="Delete order">&times;</button></td></tr>`).join('')+'</table></div><div class="btn-row add-row"><button type="button" class="btn btn-ghost btn-small" id="addOrder">+ Add order</button></div>';
+ updateSummary();
+}
+function renderOrders(){
+ orderRows=inp.value.split(/\n+/).map(s=>s.trim()).filter(Boolean).map(parse);
+ editsDirty=false;renderTable();
+}
+function runOrders(){
+ if(editsDirty&&!confirm('Re-read the pasted chats? Your fixes in the list will reset.')){statusEl.textContent='Kept your fixes.';return;}
+ renderOrders();statusEl.textContent='Order list updated. Tap any field to fix it.';
+}
+out.addEventListener('input',e=>{
+ const el=e.target.closest('[data-k]');if(!el)return;
+ orderRows[+el.dataset.i][el.dataset.k]=el.value;editsDirty=true;updateSummary();
+ statusEl.textContent='Fix saved in the list. Copy summary when ready.';
+});
+out.addEventListener('change',e=>{
+ const el=e.target.closest('select[data-k]');if(!el)return;
+ orderRows[+el.dataset.i][el.dataset.k]=el.value;editsDirty=true;updateSummary();
+});
+out.addEventListener('click',e=>{
+ const del=e.target.closest('[data-del]');
+ if(del){orderRows.splice(+del.dataset.del,1);editsDirty=true;renderTable();statusEl.textContent='Order removed.';return;}
+ if(e.target.id==='addOrder'){
+  orderRows.push({name:'',item:'',addr:'',price:'',paid:'Unpaid',status:'To deliver'});
+  editsDirty=true;renderTable();
+  const inputs=out.querySelectorAll('.cell-edit.name');inputs[inputs.length-1].focus();
+ }
+});
 document.getElementById('go').onclick=runOrders;
-let t;inp.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(runOrders,400);});
+let t;inp.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{
+ if(editsDirty){statusEl.textContent='You fixed fields by hand, so the list was not overwritten. Tap Make my order list to re-read the paste.';return;}
+ runOrders();
+},400);});
 document.getElementById('copy').onclick=async()=>{await navigator.clipboard.writeText(summary.textContent);statusEl.textContent='Daily summary copied.';};
 renderOrders();
 // photos
