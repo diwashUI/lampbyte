@@ -80,21 +80,25 @@ Maryam order: kids shoes size 32, $18, Islamabad F-10, not paid yet</textarea><p
 <div style="font-size:34px;font-weight:800;color:var(--amber)">&#8594;</div>
 <figure style="margin:0"><img src="../assets/model-after.webp" alt="Same maroon kurti set worn by a model" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;border:2px solid var(--amber)"><figcaption class="hint" style="text-align:center"><strong>After.</strong> Model photo we return in 24 hours.</figcaption></figure>
 </div>
-<p class="lead"><strong>How yours gets made:</strong> 1. Preview your photo below. 2. Send this photo to us on Instagram. 3. We return your model photo in 24 hours. First design free. This page does not create the model photo, we make it for you and check it by hand.</p>
-<div class="cta-row" style="margin-bottom:24px"><a class="btn-big btn-main" href="https://www.instagram.com/lampbytehq">Send this photo to us on Instagram</a></div>
+<p class="lead"><strong>Make yours live:</strong> 1. Upload your garment photo. 2. Pick a model. 3. Tap Generate, model photo in about 30 seconds. Free, no signup. Want it human checked with reel and catalog? First design free on Instagram.</p>
 <div class="tool-grid">
-<section class="panel"><h2>Preview your photo</h2>
+<section class="panel"><h2>Generate model photo</h2>
 <div class="field"><label for="photo">Garment photo</label><input type="file" id="photo" accept="image/*"></div>
 <div class="field"><label for="title">Design name</label><input type="text" id="title" value="Emerald festive lehenga"></div>
 <div class="field"><label for="price">Price</label><input type="text" id="price" value="$120"></div>
 <div class="field"><label for="sizes">Sizes</label><input type="text" id="sizes" value="S M L"></div>
-<p class="status" id="status2">Preview only. Your photo stays in your browser here. Send it to us on Instagram and we return the model photo in 24 hours, first design free.</p></section>
+<div class="field"><label>Pick a model</label><div style="display:flex;gap:12px">
+<label style="flex:1;text-align:center;cursor:pointer"><input type="radio" name="model" value="../assets/model-preset-woman.jpg" checked> Woman<br><img src="../assets/model-preset-woman.jpg" alt="Woman model" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;border:1px solid var(--border)"></label>
+<label style="flex:1;text-align:center;cursor:pointer"><input type="radio" name="model" value="../assets/model-preset-man.jpg"> Man<br><img src="../assets/model-preset-man.jpg" alt="Man model" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;border:1px solid var(--border)"></label></div></div>
+<div class="btn-row"><button class="btn btn-amber" id="generate">Generate model photo</button></div>
+<p class="status" id="status2">Upload a garment photo, pick a model, tap Generate. About 30 seconds.</p>
+<div id="genResult" hidden><img id="genImg" alt="Your garment on a model" style="width:100%;border-radius:16px;border:2px solid var(--amber)"><div class="btn-row" style="margin-top:10px"><a class="btn btn-amber btn-small" id="genDownload" download="lampbyte-model-photo.png">Download model photo</a><a class="btn btn-ghost btn-small" href="https://www.instagram.com/lampbytehq">Get human checked version free</a></div></div></section>
 <section class="panel alt-panel"><h2>Ready to post</h2>
 <div class="summary-box" id="caption"></div>
 <div class="btn-row"><button class="btn btn-amber btn-small" id="copyCaption">Copy caption</button><button class="btn btn-ghost btn-small" id="download">Download catalog card</button></div>
 </section></div>
 <div class="frames">
-<div class="frame"><div class="view" data-view><svg viewBox="0 0 200 240" role="img" aria-label="Garment illustration"><rect x="55" y="20" width="90" height="200" rx="16" fill="#0f766e"/><circle cx="100" cy="52" r="18" fill="#f5b942"/><path d="M55 220 L100 80 L145 220 Z" fill="#134e4a"/><path d="M70 120 Q100 140 130 120" stroke="#f5b942" stroke-width="5" fill="none"/><path d="M65 165 Q100 185 135 165" stroke="#f5b942" stroke-width="5" fill="none"/></svg></div><h3>Your photo</h3><p>This is your uploaded photo, preview only. Send it to us and we return it on a model in 24 hours.</p></div>
+<div class="frame"><div class="view" data-view><svg viewBox="0 0 200 240" role="img" aria-label="Garment illustration"><rect x="55" y="20" width="90" height="200" rx="16" fill="#0f766e"/><circle cx="100" cy="52" r="18" fill="#f5b942"/><path d="M55 220 L100 80 L145 220 Z" fill="#134e4a"/><path d="M70 120 Q100 140 130 120" stroke="#f5b942" stroke-width="5" fill="none"/><path d="M65 165 Q100 185 135 165" stroke="#f5b942" stroke-width="5" fill="none"/></svg></div><h3>Your photo</h3><p>Your uploaded garment photo.</p></div>
 <div class="frame reel"><div class="view" data-view><svg viewBox="0 0 200 240" role="img" aria-label="Garment illustration"><rect x="55" y="20" width="90" height="200" rx="16" fill="#0f766e"/><circle cx="100" cy="52" r="18" fill="#f5b942"/><path d="M55 220 L100 80 L145 220 Z" fill="#134e4a"/><path d="M70 120 Q100 140 130 120" stroke="#f5b942" stroke-width="5" fill="none"/><path d="M65 165 Q100 185 135 165" stroke="#f5b942" stroke-width="5" fill="none"/></svg></div><h3>Reel cover</h3><p>Preview frame. Final reel uses your model photo.</p></div>
 <div class="frame"><div class="view" data-view><svg viewBox="0 0 200 240" role="img" aria-label="Garment illustration"><rect x="55" y="20" width="90" height="200" rx="16" fill="#0f766e"/><circle cx="100" cy="52" r="18" fill="#f5b942"/><path d="M55 220 L100 80 L145 220 Z" fill="#134e4a"/><path d="M70 120 Q100 140 130 120" stroke="#f5b942" stroke-width="5" fill="none"/><path d="M65 165 Q100 185 135 165" stroke="#f5b942" stroke-width="5" fill="none"/></svg></div><div class="catalog-card"><strong id="cardTitle">Emerald festive lehenga</strong><span id="cardPrice">$120</span><div id="cardSizes">Sizes S M L. DM to order.</div></div><h3>Catalog card</h3><p>Ready to forward on WhatsApp.</p></div>
 </div></div>
@@ -162,7 +166,7 @@ document.getElementById('photo').addEventListener('change',e=>{
  const f=e.target.files[0];if(!f)return;
  const url=URL.createObjectURL(f);photoImg=new Image();photoImg.src=url;
  document.querySelectorAll('[data-view]').forEach(v=>{v.innerHTML='<img alt="Your garment photo">';v.querySelector('img').src=url;});
- status2.textContent='Preview ready. This page cannot make the model photo. Send this photo to us on Instagram, we return your model photo in 24 hours, first design free.';
+ status2.textContent='Photo ready. Pick a model and tap Generate.';
 });
 document.getElementById('copyCaption').onclick=async()=>{await navigator.clipboard.writeText(caption.textContent);status2.textContent='Caption copied.';};
 document.getElementById('download').onclick=()=>{
@@ -176,6 +180,65 @@ document.getElementById('download').onclick=()=>{
  x.fillStyle='#ffffff';x.font='40px sans-serif';x.fillText('Sizes '+(sizesEl.value||'')+'. DM to order.',50,1145,800);
  const a=document.createElement('a');a.download='lampbyte-catalog-card.png';a.href=c.toDataURL('image/png');a.click();
  status2.textContent='Catalog card downloaded.';
+};
+// live virtual try-on, free Hugging Face Spaces, no key. Quota is per visitor, rotate spaces, DM fallback.
+const SPACES=['https://nymbo-virtual-try-on.hf.space','https://yisol-idm-vton.hf.space'];
+let garmentFile=null;
+document.getElementById('photo').addEventListener('change',e=>{garmentFile=e.target.files[0]||null;});
+async function uploadTo(base,blob,name){
+ const fd=new FormData();fd.append('files',blob,name);
+ const r=await fetch(base+'/upload?upload_id='+Math.random().toString(36).slice(2),{method:'POST',body:fd});
+ if(!r.ok)throw new Error('upload '+r.status);
+ return (await r.json())[0];
+}
+async function tryOn(base,personBlob,garmentBlob,desc){
+ const person=await uploadTo(base,personBlob,'person.jpg');
+ const garment=await uploadTo(base,garmentBlob,'garment.jpg');
+ const sh=Math.random().toString(36).slice(2,12);
+ const join=await fetch(base+'/queue/join',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({data:[{background:{path:person},layers:[],composite:null},{path:garment},desc,true,false,20,42],fn_index:2,session_hash:sh})});
+ if(!join.ok)throw new Error('join '+join.status);
+ const resp=await fetch(base+'/queue/data?session_hash='+sh);
+ const reader=resp.body.getReader(),dec=new TextDecoder();let buf='';
+ while(true){
+  const {done,value}=await reader.read();if(done)break;
+  buf+=dec.decode(value,{stream:true});
+  let i;while((i=buf.indexOf('\n'))>=0){
+   const line=buf.slice(0,i);buf=buf.slice(i+1);
+   if(!line.startsWith('data:'))continue;
+   const msg=JSON.parse(line.slice(5));
+   if(msg.msg==='estimation'&&msg.rank>0)status2.textContent='In queue, position '+(msg.rank+1)+'. About 30 seconds once started.';
+   if(msg.msg==='process_starts')status2.textContent='Generating your model photo, about 30 seconds.';
+   if(msg.msg==='process_completed'){
+    if(msg.success&&msg.output.data&&msg.output.data[0])return msg.output.data[0].url;
+    throw new Error((msg.output&&msg.output.error)||'generation failed');
+   }
+  }
+ }
+ throw new Error('connection closed');
+}
+document.getElementById('generate').onclick=async()=>{
+ const btn=document.getElementById('generate');
+ if(!garmentFile){status2.textContent='Upload your garment photo first.';return;}
+ btn.disabled=true;btn.textContent='Generating...';
+ status2.textContent='Uploading photo.';
+ try{
+  const modelUrl=document.querySelector('input[name=model]:checked').value;
+  const personBlob=await (await fetch(modelUrl)).blob();
+  let lastErr=null,url=null;
+  for(const base of SPACES){
+   try{url=await tryOn(base,personBlob,garmentFile,titleEl.value||'garment');break;}
+   catch(e){lastErr=e;status2.textContent='First server busy, trying another.';}
+  }
+  if(!url)throw lastErr||new Error('failed');
+  const img=document.getElementById('genImg');img.src=url;
+  document.getElementById('genDownload').href=url;
+  document.getElementById('genResult').hidden=false;
+  status2.textContent='Done. Download it, or message us for human checked photo, reel and catalog. First design free.';
+ }catch(e){
+  status2.innerHTML='Free servers are busy right now. Send your photo to us on <a href="https://www.instagram.com/lampbytehq">Instagram @lampbytehq</a> and we return the model photo free, human checked.';
+ }
+ btn.disabled=false;btn.textContent='Generate model photo';
 };
 renderPhotos();
 </script></body></html>
