@@ -70,16 +70,94 @@ Noah wants black hoodie M $35, address 9 Hill Street, Boston, cash on delivery</
 const inp=document.getElementById('inp'),out=document.getElementById('out'),summary=document.getElementById('summary'),statusEl=document.getElementById('status');
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function parse(l){
- const name=(l.match(/^([A-Za-z]+)/)||[])[1]||'Customer';
- const price=(l.match(/[$£€]\s?[\d,]+(?:\.\d+)?|\b\d[\d,]*\s?(?:rs|pkr|naira|shillings?)\b/i)||[''])[0];
- const paid=/not paid|unpaid|pending/i.test(l)?'Unpaid':(/cash on delivery|cod/i.test(l)?'Cash on delivery':(/\bpaid\b/i.test(l)?'Paid':'Unpaid'));
- const status=/delivered/i.test(l)?'Delivered':'To deliver';
- const parts=l.split(',').map(s=>s.trim());
- const addr=parts.find(p=>/address|deliver|phase|street|road|block|sector|dha|clifton|gulberg|islamabad|karachi|lahore|f-\d/i.test(p))||'';
- let item=l.replace(new RegExp('^'+name+'\\s*[:]?\\s*','i'),'').replace(/\bwants?\b|\border:?\b/i,'').trim();
- item=item.split(',')[0].replace(price,'').replace(/^[:\s]+/,'').trim()||item;
- return {name,item,addr:addr.replace(/^(address|deliver to|deliver)\s*/i,''),price,paid,status};
+ const COLORS='blue red black white green yellow pink purple orange brown grey gray maroon navy beige cream golden silver'.split(' ');
+ const ITEMS='shirt t-shirt tshirt dress kurti saree sari abaya hoodie shoes shoe lipstick lipsticks pants trousers skirt jacket coat bag watch kurta lehenga blouse sweater jeans shorts sandals heels sneakers perfume cream soap shampoo cover case jewellery jewelry necklace earrings bangle bangles suit blazer top tops gown maxi midi'.split(' ');
+ const PLACES='kathmandu balaju pokhara lalitpur bhaktapur baneshwor koteshwor chabahil thamel patan kirtipur dharan biratnagar butwal chitwan hetauda nepalgunj dhangadhi birgunj janakpur itahari kalanki balkhu syuchatar nagarjun budhanilkantha tokha gokarneshwor kageshwori sankhu bhaktapur madhyapur thimi suryabinayak austin denver seattle chicago miami boston dallas houston phoenix atlanta toronto london sydney dubai delhi mumbai karachi lahore islamabad dhaka colombo'.split(' ');
+ const SUFFIX='street road avenue lane drive marg chowk tole galli block sector phase'.split(' ');
+ const raw=l.trim();
+ const name=(raw.match(/^([A-Za-z]+)/)||[])[1]||'Customer';
+ const low=raw.toLowerCase();
+ const paid=/not paid|unpaid|pending|baki/i.test(raw)?'Unpaid':(/cash on delivery|\bcod\b/i.test(raw)?'Cash on delivery':(/\bpaid\b|pay gareko|payment done/i.test(raw)?'Paid':'Unpaid'));
+ const status=/\bdelivered\b|delivery bhayo/i.test(raw)&&!/to deliver/i.test(raw)?'Delivered':'To deliver';
+ // tokenize keeping $25, 120, words
+ let rest=raw.replace(new RegExp('^'+name+'\\s*[:]?\\s*','i'),'').replace(/^\s*(wants?|order:?|ordered)\s*/i,'');
+ // remove phone numbers (not price)
+ rest=rest.replace(/\+?\d[\d -]{8,}\d/g,m=>m.replace(/\D/g,'').length>=9?' ':m);
+ // remove payment/status phrases
+ rest=rest.replace(/not paid yet|not paid|unpaid|pending|cash on delivery|\bcod\b|\bpaid\b|delivered yesterday|delivered today|\bdelivered\b|payment done/gi,' ');
+ const toks=rest.replace(/,/g,' , ').split(/\s+/).filter(Boolean);
+ const cleanT=t=>t.toLowerCase().replace(/[^a-z0-9$£€.-]/g,'');
+ const ct=toks.map(cleanT);
+ // price scoring
+ let price='',priceIdx=-1,best=-99;
+ ct.forEach((t,i)=>{
+  const m=t.match(/^[$£€]?([\d,]+(?:\.\d+)?)(rs|npr|pkr)?$/); if(!m)return;
+  const val=parseFloat(m[1].replace(/,/g,''));
+  let sc=0;
+  if(/^[$£€]/.test(t)||m[2])sc+=6;
+  if(ct[i+1]&&/^(rs|npr|pkr|rupees?|dollars?)$/.test(ct[i+1]))sc+=6;
+  if(i===ct.length-1||ct.slice(i+1).every(x=>x===','))sc+=3;
+  if(val>=50)sc+=2; if(val>=500)sc+=1;
+  if(ct[i-1]==='size')sc-=12;
+  if(SUFFIX.includes(ct[i+1]))sc-=12; // street number
+  if(ITEMS.includes(ct[i+1])&&val<20)sc-=8; // quantity
+  if(PLACES.includes(ct[i-1]))sc+=2;
+  if(sc>best){best=sc;priceIdx=i;price=t.replace(/,$/,'');}
+ });
+ if(best<2){price='';priceIdx=-1;}
+ if(price&&ct[priceIdx-1]&&/^(rs|npr|pkr)$/.test(ct[priceIdx-1]))price=ct[priceIdx-1]+' '+price;
+ if(price&&ct[priceIdx+1]&&/^(rs|npr|pkr)$/.test(ct[priceIdx+1]))price=price+' '+ct[priceIdx+1];
+ // label tokens
+ const label=ct.map((t,i)=>{
+  if(toks[i]===',')return ',';
+  if(i===priceIdx)return 'price';
+  if(/^(rs|npr|pkr|rupees?|dollars?)$/.test(t)&&i===priceIdx+1)return 'price';
+  if(ITEMS.includes(t))return 'item';
+  if(COLORS.includes(t))return 'color';
+  if(/^(s|m|l|xl|xxl|xxxl)$/.test(t)||t==='size')return 'size';
+  if(PLACES.includes(t)||SUFFIX.includes(t))return 'addr';
+  if(/^(address|deliver|delivery|to|at|location)$/.test(t))return 'marker';
+  if(/^\d+$/.test(t))return 'num';
+  return 'word';
+ });
+ // item phrase around first item keyword
+ let item='',itemIdxs=new Set();
+ const ii=label.indexOf('item');
+ if(ii>=0){
+  let a=ii,b=ii;
+  while(a>0&&['color','num','word'].includes(label[a-1])&&a>ii-3&&!/^(address|deliver)$/.test(ct[a-1])){if(label[a-1]==='word'&&!COLORS.includes(ct[a-1])&&a<ii)break;a--;}
+  // quantity/color immediately before
+  a=ii; while(a>0&&(['color','num'].includes(label[a-1])||/^(kids|women|men|ladies|gents)$/.test(ct[a-1])))a--;
+  while(b<ct.length-1&&['size','num','color'].includes(label[b+1])){if(label[b+1]==='num'&&ct[b]!=='size')break;b++;}
+  for(let i=a;i<=b;i++)itemIdxs.add(i);
+  item=toks.slice(a,b+1).join(' ');
+ }else{
+  // first segment before comma/marker/addr/price
+  const end=ct.findIndex((t,i)=>[',','marker','addr','price'].includes(label[i]));
+  const slice=toks.slice(0,end<0?toks.length:end);
+  slice.forEach((_,i)=>itemIdxs.add(i));
+  item=slice.join(' ');
+ }
+ // address: addr-labeled runs + marker following + leftover words after item not price
+ let addrParts=[];
+ ct.forEach((t,i)=>{
+  if(itemIdxs.has(i)||label[i]===','||label[i]==='price')return;
+  if(label[i]==='marker')return;
+  if(label[i]==='addr'||label[i]==='num'||label[i]==='word'){
+   // skip filler
+   if(/^(wants?|order|ordered|for|the|a|an|please|size|phone|mobile|contact|rs|npr|pkr)$/.test(t))return;
+   addrParts.push(toks[i]);
+  }
+ });
+ // If address parts are just stray words before item, drop those before item start
+ let addr=addrParts.join(' ').replace(/\s+/g,' ').trim();
+ // title-case known places / all-lower address
+ if(addr)addr=addr.split(' ').map(w=>/^\d/.test(w)?w:(PLACES.includes(w.toLowerCase())||w===w.toLowerCase()?w.charAt(0).toUpperCase()+w.slice(1):w)).join(' ');
+ // comma city formatting: keep simple space; add comma before final known city if street present
+ item=item.replace(/\s+/g,' ').trim()||'Order';
+ return {name,item,addr,price,paid,status};
 }
+
 function render(){
  const rows=inp.value.split(/\n+/).map(s=>s.trim()).filter(Boolean).map(parse);
  out.innerHTML='<table><tr><th>Name</th><th>Item</th><th>Address</th><th>Price</th><th>Payment</th><th>Status</th></tr>'+rows.map(r=>`<tr><td><strong>${esc(r.name)}</strong></td><td>${esc(r.item)}</td><td>${esc(r.addr||'-')}</td><td>${esc(r.price||'-')}</td><td><span class="pill">${r.paid}</span></td><td>${r.status}</td></tr>`).join('')+'</table>';
